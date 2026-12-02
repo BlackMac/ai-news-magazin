@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ein Rechenzentrum, das niemand reparieren kann: Was hinter Nvidias Orbit-Servern steckt – und was nur auf der Folie steht</title>
+    <meta name="description" content="Das KI-Nachrichtenmagazin. Maschinell recherchiert, menschlich relevant.">
+    <link rel="stylesheet" href="/assets/fonts/fonts.css">
+    <link rel="stylesheet" href="/assets/css/main.css">
+    <link rel="alternate" type="application/atom+xml" title="Die Inferenz" href="/feed.xml">
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Direkt zum Inhalt springen</a>
+
+<header class="site-header" role="banner">
+    <div class="site-header-inner">
+        <a href="/index.html" class="site-title">Die Inferenz</a>
+        <nav class="site-nav" aria-label="Hauptnavigation">
+            
+            <a href="/index.html">Alle Ausgaben</a>
+            <a href="/hardware-guide.html">Hardware-Guide</a>
+            <a href="/about.html">Über uns</a>
+            
+            <button class="theme-toggle" id="theme-toggle" aria-label="Farbschema wechseln">&#9790;</button>
+        </nav>
+    </div>
+</header>
+
+
+
+
+
+
+
+<div class="back-nav">
+    <a href="/editions/2026-12-02.html">&larr; Zur&uuml;ck zur Ausgabe vom 2. Dezember 2026</a>
+</div>
+
+<div class="reportage-header" id="top">
+    <p class="reportage-kicker">Reportage</p>
+    <h1 class="reportage-title">Ein Rechenzentrum, das niemand reparieren kann: Was hinter Nvidias Orbit-Servern steckt – und was nur auf der Folie steht</h1>
+    
+    <p class="reportage-teaser">Nvidia und SpaceX haben am 1. Dezember das Referenzdesign Kyber Galaxy vorgestellt: 72 Rubin-GPUs, 36 Vera-CPUs, ein Drittel des Platzbedarfs eines Bodensystems. Aus Musks Ziel von einem Gigawatt pro Jahr errechnet TechCrunch 19 Milliarden Dollar Chip-Einkauf jährlich. Die Physik des Vakuums ist geduldig mit solchen Zahlen – aber nicht unendlich.</p>
+    
+    <p class="reportage-meta">
+        Von Stefan Lange-Hegermann &middot;
+        <time datetime="2026-12-02">2. Dezember 2026</time>
+         &middot; 9 Minuten
+    </p>
+</div>
+
+<main id="main-content" class="reportage-body">
+    <div class="text-body">
+        <h2>Zwei Ankündigungen, ein Geschäftsmodell</h2>
+<p>Am 1. Dezember, auf Nvidias Hausmesse GTC in Washington, sagte Elon Musk einen Satz, der die nächsten Jahre sortieren soll: Der wirtschaftlich attraktivste Ort für Rechenleistung werde der Weltraum sein. Nvidia stellte dazu ein mit SpaceX entwickeltes Referenzdesign vor, Kyber Galaxy. Es verbindet 72 Rubin-GPUs und 36 Vera-CPUs über NVLink – nach Unternehmensangaben mit derselben Rechendichte wie das irdische NVL72, aber auf einem Drittel des Volumens. Kabellos, strahlungstolerant, mit Software, die Strahlungstreffer erkennt und Rechenkerne neu startet. Die Abwärme führen Flüssigkeitskreisläufe zu ausklappbaren Radiatoren, die sie ins Vakuum strahlen.</p>
+<p>Die zweite Zahl des Tages lieferte TechCrunch: Erreicht SpaceX Musks Ziel, bis Ende 2027 ein Gigawatt Rechenleistung pro Jahr zu installieren, entspricht das rund 4.500 Satelliten jährlich und 19 Milliarden Dollar Chip-Einkauf pro Jahr. Die erste Starmind-Generation soll im dritten Quartal 2027 starten.</p>
+<p>Das ist eine Produktankündigung, keine Betriebsaufnahme. Ein Rechenzentrum im Orbit hat keinen Hausmeister, keine Ersatzteilzufuhr, keine Kühlung im landläufigen Sinn. Wer über Compute-Verträge verhandelt, sollte wissen, was davon Physik ist und was Marketing.</p>
+<h2>Warum man im All nicht kühlen kann, sondern nur strahlen</h2>
+<p>Stellen Sie sich eine Thermoskanne vor: Sie hält Getränke warm, weil zwischen den Wänden keine Luft ist, die Wärme wegträgt. Im Vakuum ist jeder Satellit eine Thermoskanne, die ihre Wärme trotzdem loswerden muss. Der einzige verbleibende Kanal ist Wärmestrahlung im Infraroten.</p>
+<p>Die Physik dahinter ist die Stefan-Boltzmann-Gleichung: Die abgestrahlte Leistung pro Quadratmeter wächst mit der vierten Potenz der Temperatur. Ein idealer schwarzer Strahler kommt bei 300 Kelvin, also raumwarmer Elektronik, auf rund 460 Watt pro Quadratmeter und Seite, bei 80 Grad Celsius auf etwa 880. Jedes Grad, das die Kühlflüssigkeit auf dem Weg zum Radiator verliert, kostet deshalb Fläche und Startmasse.</p>
+<p>Nun die Rechnung, die daraus eine Ingenieursaufgabe macht. SpaceX nennt für den Satelliten AI1 eine Radiatorfläche von 110 Quadratmetern bei 150 Kilowatt Rechenlast – Angaben aus einem FCC-Antrag, die auch das aktuelle ICEF-Roadmap der Columbia University auswertet. Das ergibt etwa 1.400 Watt pro Quadratmeter, plausibel nur, wenn beide Paneelseiten rechnen und die Oberfläche bei rund 75 Grad arbeitet (eigene Rechnung nach Stefan-Boltzmann, Emissionsgrad 0,85). Deshalb lassen die Entwürfe die Chips bewusst heiß laufen: Bei 95 Grad Sperrschichttemperatur schrumpft der Radiator gegenüber 60 Grad um rund ein Drittel.</p>
+<p>Der Haken ist die Masse. Das ICEF-Roadmap vergleicht die SpaceX-Angaben mit der ISS, der einzigen belastbaren Flugreferenz: Deren Kühlsystem braucht rund 140 Kilogramm Hardware pro Kilowatt abgeführter Wärme. Für AI1 ergeben die veröffentlichten Daten etwa 15 Kilogramm pro Kilowatt – fast zehnmal besser. Das kann stimmen, ist bislang aber eine Papiergröße.</p>
+<h2>Was 220 Kilowatt auf einem Satelliten bedeuten</h2>
+<p>Kyber Galaxy zieht nach TechCrunch-Angaben etwa 220 Kilowatt – der eigentliche Engpass, nicht der Chip. Ein Satellit im sonnensynchronen Orbit muss drei Dinge gleichzeitig stemmen: Solarzellen, die zur Sonne zeigen müssen, Radiatoren, die sie meiden müssen, und Batterien für die 15 bis 25 Minuten Finsternis pro Erdumlauf.</p>
+<p>Die Flächen werden entsprechend groß. AI1 hat nach heise-Angaben 70 Meter Spannweite und Solarzellen für 150 Kilowatt Spitzenleistung bei 250 Watt pro Quadratmeter – Stand der Technik. Das Referenz-Rechenzentrum des ICEF-Roadmaps, ein Satellit mit 100 Kilowatt IT-Leistung, wiegt 2,5 Tonnen; ein Gigawatt im Orbit braucht 10.000 davon. Für zehn Prozent des für 2030 prognostizierten KI-Rechenzentrumsbedarfs veranschlagt das Roadmap mindestens 700 Starship-Starts jährlich – zwei pro Tag, dauerhaft. Eine Frage der Startkadenz und der Genehmigungen, nicht der Chip-Architektur.</p>
+<h2>Strahlung: der unsichtbare Verschleiß</h2>
+<p>Strahlung wirkt auf Chips in zwei Formen. Die erste ist der Einzelereignis-Effekt: Ein Teilchen schlägt in eine Speicherzelle ein und kippt ein Bit – wie ein Hagelkorn, das eine Taste trifft und ein falsches Zeichen in den Text schreibt. Meist harmlos, manchmal fatal, wenn es die Steuerlogik erwischt. Die zweite ist die kumulierte Dosis (Total Ionizing Dose): Über Monate sammelt sich Ladung in den Isolationsschichten und verschiebt Schwellenspannungen, bis der Chip nicht mehr sauber schaltet.</p>
+<p>Google hat die aussagekräftigsten öffentlichen Daten geliefert. Die Trillium-TPUs wurden vor dem Start im Protonenstrahl am Crocker Nuclear Laboratory in Davis getestet, während sie KI-Workloads ausführten. Ergebnis: keine harten Ausfälle bis zu einer Dosis oberhalb einer fünfjährigen Mission – aber gelegentliche stille Datenkorruption, im Schnitt eine fehlerhafte Inferenz pro drei Millionen. Für Batch-Verarbeitung reparierbar, für eine Buchhaltung, die auf das letzte Bit schwört, ein Argument für Redundanz. Nvidias Formel „single-event upset recovery&quot; beschreibt deshalb keinen strahlenfesten Chip, sondern Chip plus Fehlerkorrektur plus Neustartlogik – ein Unterschied, den Einkäufer in SLAs wiederfinden.</p>
+<h2>Startkosten, Downlink, Latenz</h2>
+<p>Die Ökonomie hängt an einer Variablen: Dollar pro Kilogramm. Google hat die Schwelle selbst genannt: Fällt der Start in den niedrigen Erdorbit auf 200 Dollar pro Kilogramm, seien die amortisierten Startkosten pro Kilowatt vergleichbar mit den Energiekosten eines irdischen Rechenzentrums – 570 bis 3.000 Dollar pro Kilowatt und Jahr. Erreichbar sei das frühestens Mitte der 2030er, und nur mit Starship in Serie.</p>
+<p>Bemerkenswerter ist, was Google selbst einräumt: Amanda Peterson Corio, Global Head of Energy and Power, sagte im November, Rechenzentren im All seien derzeit „bis zu 100-mal teurer&quot; als auf der Erde. Ihre Empfehlung: „Erst alle irdischen Optionen prüfen.&quot;</p>
+<p>Dazu kommt der Datenweg. Terrestrische Racks kommunizieren untereinander mit 400 Gigabit pro Sekunde und mehr; optische Inter-Satelliten-Links erreichen gut 1 Gigabit und zielen auf 100. Die FCC genehmigte SpaceX Frequenzen nur für Notfall-Telemetrie, nicht für den Regelbetrieb – der soll über Laser laufen. Und ein Satellit ist nur wenige Minuten pro Umlauf über einer Bodenstation. Die Lichtlaufzeit ist bei 550 Kilometern zu vernachlässigen, die Verzögerung entsteht durch Warteschlangen und Weiterleitung. Für Training und Batch-Inferenz ist das irrelevant, für interaktive Agents ein Ausschlusskriterium.</p>
+<h2>Wartung: der Satellit als Wegwerfprodukt</h2>
+<p>Auf der Erde tauscht man eine defekte GPU in Minuten. Im Orbit gibt es dafür keinen Prozess. Das ICEF-Roadmap formuliert es nüchtern: Kein Betreiber plant Bordmontage, alle setzen auf Austausch. Bei fünf Jahren Lebensdauer ist der Satellit ein Verbrauchsgut zum Preis eines Einfamilienhauses.</p>
+<p>Kritisch sind die beweglichen Teile. Kühlpumpen müssen jahrelang unwartbar laufen, sind einzelne Ausfallpunkte und brauchen Redundanz. Radiatorpanels sind groß, dünn und gegen Mikrometeoriten empfindlich; ein Treffer kann eingebettete Heatpipes durchschlagen. Und jedes Ausweichmanöver vor Weltraumschrott dreht den Satelliten aus seiner sonnenkantenparallelen Lage – bis die Ausrichtung steht, fehlt Kühlleistung, die Chips drosseln. Die beworbene Rechenleistung ist ein Jahresdurchschnitt, keine Konstante.</p>
+<p>Der Gartner-Analyst Bill Ray nannte das im Februar „Höhepunkt des Wahnsinns&quot; und bündelte die härtesten Einwände: keine Konvektion, kein Downlink-Vorteil, keine Wartungsfähigkeit. Sein Punkt ist nicht physikalische Unmöglichkeit, sondern dass Kapital in eine Architektur fließt, die gegen flüssigkeitsgekühlte Anlagen am Netz nicht ankommt.</p>
+<h2>Recht, Licht und Atmosphäre</h2>
+<p>Regulatorisch ist der Weg gebahnt, schneller als technisch. Am 25. November genehmigte die FCC SpaceX bis zu eine Million Starmind-Satelliten – nur teilweise: Die Funkerlaubnis gilt für Backup-Telemetrie, die Entsorgung außerhalb der Atmosphäre wurde vertagt, für Bahnen über 600 Kilometern ist ein neuer Antrag nötig. Die Meilensteine sind großzügig: ein Satellit bis 2033, zehn Prozent bis 2035, die Hälfte bis 2038.</p>
+<p>Umwelt- und Astronomiefragen hat die Behörde als außerhalb ihrer Zuständigkeit behandelt. Die American Astronomical Society nennt die Entscheidung „disheartening&quot;; ihre Sorge gilt nicht nur der Helligkeit, sondern der Wärmeabstrahlung selbst. Ein Radiator, der 150 Kilowatt ins All schickt, ist im Infraroten eine starke Quelle – und Beschichtungen, die Wärme gut abgeben, sind zwangsläufig gute Reflektoren im sichtbaren Licht. Der beste Kühlbelag ist der schlechteste für den Nachthimmel. Dazu kommen Aluminiumoxid-Partikel verglühender Radiatoren, die Ozon abbauen können. ITU, COPUOS und nationale Startgenehmiger, so das ICEF-Roadmap, sind darauf nicht ausgelegt.</p>
+<h2>Was das für Ihre Beschaffung heißt</h2>
+<p>Orbit-Compute ist in den nächsten drei Jahren kein Beschaffungskanal, sondern ein Beobachtungsposten. Drei Punkte zählen.</p>
+<p>Erstens, die richtige Kennzahl verfolgen. Nicht Ankündigungen, sondern Dollar pro Kilogramm Startmasse und Dollar pro Kilowatt Dauerlast im Orbit. Solange der Startpreis nicht unter 500 Dollar pro Kilogramm liegt und Radiator- wie Zellmassen unabhängig bestätigt sind, bleibt die Rechnung Papier. Drei Fragen an jeden Anbieter: Radiatorfläche pro Kilowatt, thermische Masse in Kilogramm pro Kilowatt, über ein Jahr durchgehaltene Rechenleistung.</p>
+<p>Zweitens, Verträge auf Orbit-Klauseln prüfen. Kapazitätszusagen, die auf Satelliten verweisen, brauchen eine Ersatzklausel für den Fall, dass die Konstellation nicht fliegt – und eine Definition, welcher Anteil tatsächlich aus dem Orbit kommen darf. Auch die Finanzierungsseite zählt: Laut TechCrunch verlangten Kreditgeber hinter SpaceX' 40-Milliarden-Dollar-Chipfinanzierung, dass die als Sicherheit dienenden Chips auf der Erde bleiben. Ein Pfand, das man nicht abholen kann, ist kein Pfand.</p>
+<p>Drittens, die Nische besetzen statt den Mainstream. Der belastbare Business Case liegt nicht bei Ihrer SaaS-Anwendung, sondern bei Daten, die im All entstehen: Erdbeobachtung, Wetter, Katastrophenschutz, maritimes Monitoring. Verarbeitung dort, wo die Sensoren sind, spart Downlink – ein Vorteil, der sich schon heute mit kleinen Satelliten belegen lässt. Google, Starcloud und die chinesische Three-Body-Konstellation zeigen genau das, nicht das Hosting von Web-Workloads.</p>
+<p>Der Grund für die Konjunktur ist ohnehin nicht die Physik des Vakuums, sondern der Stromanschluss auf der Erde. Wer 2027 bis 2029 Rechenkapazität braucht, beschafft sie terrestrisch – mit langfristigen Stromverträgen, nicht mit Satelliten. Der Orbit ist die Option auf die Zeit danach, gekauft mit dem Kapital von heute. Dass Nvidia und SpaceX sie bepreisen, ist legitim; sie als Lösung zu verkaufen, bevor der erste Seriensatellit fliegt, wäre es nicht.</p>
+
+    </div>
+
+    
+    <div class="sources">
+        <div class="sources-label">Quellen</div>
+        <ul>
+            
+            <li><a href="https://nvidianews.nvidia.com/news/nvidia-launches-vera-rubin-nvl72-space-computing-platform-in-partnership-with-spacex" rel="noopener noreferrer external" target="_blank">Nvidia Newsroom: NVIDIA Launches Vera Rubin NVL72 Space Computing Platform in Partnership With SpaceX (01.12.2026)</a></li>
+            
+            <li><a href="https://www.theverge.com/tech/1047999/spacex-nvidia-gpus-ai-data-centers-space" rel="noopener noreferrer external" target="_blank">The Verge: Nvidia reveals AI servers designed for SpaceX satellites that will launch next year (01.12.2026)</a></li>
+            
+            <li><a href="https://techcrunch.com/2026/12/01/spacex-is-planning-to-launch-19-billion-of-chips-into-space-every-year/" rel="noopener noreferrer external" target="_blank">TechCrunch: SpaceX is planning to launch $19 billion of chips into space every year (01.12.2026)</a></li>
+            
+            <li><a href="https://techcrunch.com/2026/11/20/chips-can-survive-the-space-environment-can-their-financing/" rel="noopener noreferrer external" target="_blank">TechCrunch: Chips can survive the space environment — can their financing? (20.11.2026)</a></li>
+            
+            <li><a href="https://www.heise.de/en/news/Nvidia-and-SpaceX-plan-hardware-for-AI-data-centers-in-space-11545014.html" rel="noopener noreferrer external" target="_blank">heise online: Nvidia and SpaceX plan hardware for AI data centers in space (01.12.2026)</a></li>
+            
+            <li><a href="https://www.heise.de/news/Elon-Musks-KI-Satellit-SpaceXAI-Starmind-AI1-nimmt-Nvidia-Technik-an-Bord-11424009.html" rel="noopener noreferrer external" target="_blank">heise online: SpaceXAI zeigt „Starmind“ AI1 mit Nvidia-Technik (24.08.2026)</a></li>
+            
+            <li><a href="https://blog.google/innovation-and-ai/models-and-research/google-research/project-suncatcher-satellite-response/" rel="noopener noreferrer external" target="_blank">Google Research: We&#39;ve received our first response from the Project Suncatcher prototype satellite (30.10.2026)</a></li>
+            
+            <li><a href="https://blog.google/innovation-and-ai/models-and-research/google-research/google-project-suncatcher-facts/" rel="noopener noreferrer external" target="_blank">Google Research: Behind Project Suncatcher (24.09.2026)</a></li>
+            
+            <li><a href="https://www.datacenterdynamics.com/en/news/googles-project-suncatcher-runs-first-workload-on-orbital-tpu-but-company-admits-space-data-centers-cost-100x-more-than-terrestrial/" rel="noopener noreferrer external" target="_blank">Data Center Dynamics: Google&#39;s Project Suncatcher runs first workload, but space data centers cost 100x more (02.11.2026)</a></li>
+            
+            <li><a href="https://docs.fcc.gov/public/attachments/DOC-427572A1.pdf" rel="noopener noreferrer external" target="_blank">FCC: Authorizes 1 Million Satellites for Data Centers in Space (25.11.2026)</a></li>
+            
+            <li><a href="https://ppc.land/spacex-wins-fcc-approval-for-up-to-1-million-data-centers-in-orbit/" rel="noopener noreferrer external" target="_blank">PPC Land: SpaceX wins FCC approval for up to 1 million data centers in orbit (29.11.2026)</a></li>
+            
+            <li><a href="https://www.theguardian.com/science/2026/nov/27/astronomer-decision-spacex-datacenters" rel="noopener noreferrer external" target="_blank">The Guardian: Astronomers &#39;disheartened&#39; by decision allowing SpaceX to deploy satellites for space datacenters (27.11.2026)</a></li>
+            
+            <li><a href="https://icef.go.jp/wp-content/themes/icef_new/pdf/roadmap/2026/ICEF%20Space-Based%20Data%20Centers%20Roadmap%20Nov%202026.pdf" rel="noopener noreferrer external" target="_blank">ICEF/Columbia CGEP: Space-Based Data Centers Roadmap – The Case for Caution (November 2026)</a></li>
+            
+            <li><a href="https://www.heise.de/news/Hoehepunkt-des-Wahnsinns-Analyse-zerpflueckt-Plaene-fuer-Rechenzentren-im-All-11191531.html" rel="noopener noreferrer external" target="_blank">heise online: „Höhepunkt des Wahnsinns“ – Gartner-Analyse zu Rechenzentren im All (26.02.2026)</a></li>
+            
+            <li><a href="https://www.dw.com/en/ai-data-centers-in-space-millions-of-satellites-and-so-many-unknowns/a-80080166" rel="noopener noreferrer external" target="_blank">Deutsche Welle: How feasible are AI data centers in space? (28.11.2026)</a></li>
+            
+        </ul>
+    </div>
+    
+</main>
+
+
+<footer class="site-footer">
+    <span>&copy; 2026 Die Inferenz</span>
+    <div class="footer-links">
+        <a href="/impressum.html">Impressum</a>
+        <a href="/datenschutz.html">Datenschutz</a>
+        <a href="#top">&uarr; Nach oben</a>
+    </div>
+</footer>
+
+<script>
+(function() {
+    var toggle = document.getElementById('theme-toggle');
+    var root = document.documentElement;
+    function setTheme(t) {
+        root.setAttribute('data-theme', t);
+        localStorage.setItem('theme', t);
+        toggle.textContent = t === 'dark' ? '☀' : '☾';
+        toggle.setAttribute('aria-label', t === 'dark' ? 'Zu hellem Modus wechseln' : 'Zu dunklem Modus wechseln');
+    }
+    var stored = localStorage.getItem('theme');
+    if (stored) {
+        setTheme(stored);
+    } else {
+        toggle.textContent = window.matchMedia('(prefers-color-scheme: dark)').matches ? '☀' : '☾';
+    }
+    toggle.addEventListener('click', function() {
+        var current = root.getAttribute('data-theme');
+        if (!current) { current = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+        setTheme(current === 'dark' ? 'light' : 'dark');
+    });
+})();
+</script>
+
+</body>
+</html>
