@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Das Modell ohne Rechenzentrum: Was dezentrales Training leistet, was es kostet – und warum die KI-Regulierung davon abhängt</title>
+    <meta name="description" content="Das KI-Nachrichtenmagazin. Maschinell recherchiert, menschlich relevant.">
+    <link rel="stylesheet" href="/assets/fonts/fonts.css">
+    <link rel="stylesheet" href="/assets/css/main.css">
+    <link rel="alternate" type="application/atom+xml" title="Die Inferenz" href="/feed.xml">
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Direkt zum Inhalt springen</a>
+
+<header class="site-header" role="banner">
+    <div class="site-header-inner">
+        <a href="/index.html" class="site-title">Die Inferenz</a>
+        <nav class="site-nav" aria-label="Hauptnavigation">
+            
+            <a href="/index.html">Alle Ausgaben</a>
+            <a href="/hardware-guide.html">Hardware-Guide</a>
+            <a href="/about.html">Über uns</a>
+            
+            <button class="theme-toggle" id="theme-toggle" aria-label="Farbschema wechseln">&#9790;</button>
+        </nav>
+    </div>
+</header>
+
+
+
+
+
+
+
+<div class="back-nav">
+    <a href="/editions/2026-12-06.html">&larr; Zur&uuml;ck zur Ausgabe vom 6. Dezember 2026</a>
+</div>
+
+<div class="reportage-header" id="top">
+    <p class="reportage-kicker">Reportage</p>
+    <h1 class="reportage-title">Das Modell ohne Rechenzentrum: Was dezentrales Training leistet, was es kostet – und warum die KI-Regulierung davon abhängt</h1>
+    
+    <p class="reportage-teaser">Ein 17-Jähriger lässt Freiwillige auf Heim-GPUs an einem gemeinsamen Modell rechnen. Das klingt nach Bastelprojekt, ist aber die kleine Ausgabe eines Verfahrens, mit dem Google einen 12-Milliarden-Parameter-Modell über vier US-Regionen trainiert hat – bei 0,84 statt 198 Gigabit pro Sekunde. Was das technisch bedeutet, wo die Rechnung nicht aufgeht und welche drei Fragen jede Einkaufsentscheidung braucht.</p>
+    
+    <p class="reportage-meta">
+        Von Stefan Lange-Hegermann &middot;
+        <time datetime="2026-12-06">6. Dezember 2026</time>
+         &middot; 11 Minuten
+    </p>
+</div>
+
+<main id="main-content" class="reportage-body">
+    <div class="text-body">
+        <h2>Ein Teenager, achtzehn Rechner und eine Milliarde Parameter</h2>
+<p>Auf der Statusseite von CrowdGPT steht eine Zahl, die man erst zweimal lesen muss: achtzehn aktive Clients. Achtzehn Rechner trainieren gerade gemeinsam ein Sprachmodell mit einer Milliarde Parametern. Der Client lädt ein Zehn-Megabyte-Paket mit einem Datenausschnitt und den aktuellen Gewichten herunter, rechnet lokal weiter, schickt nur die Differenz zurück – und der Server mittelt. Das Ziel sind 100 Milliarden verarbeitete Token; erreicht ist knapp ein Sechstel.</p>
+<p>Hinter dem Projekt steht ein 17-jähriger Franzose, der unter dem Pseudonym Vxtzq auftritt. Im November wurde die erste Version des Modells 64.000-mal heruntergeladen. Die eigene Beschreibung ist bemerkenswert ehrlich: Die Gewichte seien fehlerhaft und enthielten nur teilweise brauchbares Sprachwissen, kohärente Antworten oder Code liefere das Modell kaum.</p>
+<p>Warum ist das trotzdem interessant? Nicht wegen des Modells, sondern wegen des Verfahrens. CrowdGPT ist die kleinste Ausführung einer Trainingsmethode, die in den vergangenen zwei Jahren von Forschungslaboratorien zu Produktionsinfrastruktur gereift ist. Und diese Methode hat eine Eigenschaft, die weit über Technik hinausgeht: Sie macht es schwerer, KI-Entwicklung an einem Ort zu kontrollieren.</p>
+<h2>Warum ein Rechenzentrum überhaupt nötig ist</h2>
+<p>Klassisches Training verteilt Arbeit über viele Chips, die im selben Raum stehen und über ein spezielles Netzwerk verbunden sind. Nach jedem Verarbeitungsschritt – einer „Iteration“ – tauschen alle Chips ihre Gradienten aus: die Richtung und Stärke, in die jeder einzelne Parameter angepasst werden soll. Das setzt voraus, dass alle gleichzeitig fertig sind. Ein langsamer Chip bremst tausende andere.</p>
+<p>Über das offene Internet funktioniert das nicht. Ein privater Glasfaseranschluss liefert beim Hochladen typischerweise rund 60 Megabit pro Sekunde. Epoch AI hat vorgerechnet, was passiert, wenn man damit ein Modell der DeepSeek-v3-Klasse trainiert: Bei Synchronisation nach jeder Iteration wäre das Unternehmen nach etwa 5.000 Jahren fertig.</p>
+<p>Der Ausweg heißt, seltener zu synchronisieren. Statt nach jeder Iteration tauschen die Rechner erst nach vielen hundert lokalen Schritten ihre Änderungen aus. Jeder Arbeiter hält eine vollständige Kopie des Modells, trainiert selbstständig weiter und meldet dann die Differenz zum Ausgangsstand. Diese Differenzen werden gemittelt und auf den globalen Stand addiert.</p>
+<p>Das ist die Grundidee von DiLoCo, die Google DeepMind 2023 veröffentlicht hat: 500 lokale Schritte, 500-mal weniger Kommunikation, nahezu gleiche Qualität. Das Verfahren ist nicht identisch mit normalem Training – es ist eine verschachtelte Optimierung, bei der eine äußere Schleife über die Arbeiter läuft und eine innere Schleife lokal. Genau das macht es robust gegen langsame oder ausfallende Teilnehmer.</p>
+<p>Der Preis ist real und wird oft unterschlagen: Mit steigender Zahl von Arbeitern sinkt die Effizienz. Der Sprung von einem auf acht Arbeiter entspricht laut einer Folgearbeit einem Rückgang der Rechenleistung um den Faktor 1,5. Bei 10.000 Arbeitern bräuchte man grob sechsmal so viele FLOPs wie bei zentralem Training – kompensierbar durch längeres Training, aber nicht kostenlos.</p>
+<h2>Was 2026 aus der Idee geworden ist</h2>
+<p>Die interessanteste Zahl der diesjährigen Forschung kommt nicht aus einem Labor, sondern aus einer Vergleichstabelle. Google DeepMinds „Decoupled DiLoCo“ vom April 2026 verteilt das Training auf entkoppelte „Inseln“ von Rechnern, die asynchron über einen zentralen Koordinator kommunizieren. Über acht Rechenzentren hinweg sinkt der Bandbreitenbedarf von 198 Gigabit pro Sekunde auf 0,84 – mehr als zwei Größenordnungen. Unter simulierten Hardware-Ausfällen steigt der Anteil nützlicher Rechenzeit („Goodput“) von 27 auf 88 Prozent. Die Modellqualität bleibt praktisch gleich: 64,4 gegenüber 64,1 Prozent Durchschnittsgenauigkeit in den Benchmarks.</p>
+<p>In einem realen Lauf trainierten die Forscher ein 12-Milliarden-Parameter-Modell über vier US-Regionen mit 2 bis 5 Gigabit pro Sekunde – eine Bandbreite, die sich mit normaler Rechenzentrumsvernetzung erreichen lässt, ohne neue Glasfasertrassen. Das System war dabei mehr als 20-mal schneller als konventionelle Synchronisation, weil Kommunikation in Rechenzeit eingebettet wird statt davor zu warten. Zusätzlich lassen sich Chips verschiedener Generationen mischen, etwa TPU v5p und v6e – ältere Hardware wird wieder nutzbar, statt zu veralten.</p>
+<p>Außerhalb der großen Konzerne ist die Landschaft breiter geworden, aber nicht tiefer. Prime Intellect trainierte mit INTELLECT-1 ein 10-Milliarden-Modell über fünf Länder und drei Kontinente, mit bis zu 112 H100-GPUs und 90 bis 95 Prozent Auslastung. INTELLECT-2 folgte als 32-Milliarden-Modell über asynchrones Reinforcement Learning mit über 800 Knoten. Das Bittensor-Subnetz Templar meldete im März ein 72-Milliarden-Modell. Bei den ganz großen Zahlen wird die Beweislage dünn: Ein 107-Milliarden-Lauf von 0G Labs ist publiziert, aber nicht unabhängig reproduziert.</p>
+<p>Epoch AI beziffert das Wachstum der größten dezentralen Trainingsläufe seit 2020 auf das 600.000-Fache – rund 20-mal pro Jahr. Gleichzeitig liegen sie gemessen am Rechenaufwand noch etwa 1.000-mal unter den Frontier-Modellen. Die entscheidende Frage ist nicht, ob die Technik skaliert, sondern ob die Rechenleistung zusammenkommt. Folding@home erreichte auf seinem Höhepunkt 2,43·10¹⁸ FLOP/s – genug für einen Trainingslauf in der Größenordnung von Llama 3 oder GPT-4, aber nicht für die aktuelle Spitze.</p>
+<h2>Die zweite Hälfte des Problems: Beweisen, dass gerechnet wurde</h2>
+<p>Wer fremde Rechner bezahlt, muss wissen, ob sie die Arbeit getan haben. Bei CrowdGPT ist die Antwort einfach und grob: Jeder Datenblock geht an drei Nutzer, der Server vergleicht die drei Aktualisierungen und verwirft Ausreißer. Zusätzlich prüft er auf NaN-Werte, passende Größe zur Architektur und ob die Norm der Änderung innerhalb statistisch plausibler Grenzen liegt. Das blockiert offensichtliche Vergiftungsversuche, nicht aber einen Angreifer, der plausible Arbeit fälscht.</p>
+<p>Produktionsnetzwerke lösen das mit einer Kombination aus statistischer Erkennung, Stichproben und Reputation. Prime Intellects TOPLOC veröffentlicht zu jedem Trainingsergebnis einen lokalitätssensitiven Hash, den ein Prüfer billig nachrechnen kann; ein kleiner Teil der Läufe wird tatsächlich wiederholt. Wer auffällt, wird abgestraft. Das ist keine Kryptografie, sondern Wahrscheinlichkeitsrechnung – dieselbe Logik wie bei optimistischen Rollups in der Blockchain-Welt.</p>
+<p>Die Kostenkurve ist der eigentliche Entscheidungspunkt. Stichprobenprüfung kostet etwa ein Prozent der Rechenzeit. Vollständige Nachrechnung kostet 100 Prozent. Ein kryptografischer Beweis, dass eine Forward- und Backward-Pass korrekt gerechnet wurde, liegt heute bei einem Vielfachen von 100.000 – forschungsreif, nicht produktionsreif. Wer dezentral trainiert, wählt also nicht zwischen vertrauenswürdig und vertrauenslos, sondern legt fest, wie viel er für Misstrauen ausgeben will.</p>
+<h2>Was das für Unternehmen bedeutet</h2>
+<p>Dezentrales Training wird in dieser Dekade nicht die Frontier erreichen. Dafür fehlt nicht die Mathematik, sondern die Hardware, und die großen Konzerne können Rechenzentren effizienter bauen als jedes Netzwerk aus Freiwilligen. Der relevante Effekt ist ein anderer: Die Schwelle, ab der ein Modell ohne staatlich genehmigte Infrastruktur trainiert werden kann, sinkt. Regulierung, die auf zählbaren Rechenzentren und Chips basiert, verliert einen Teil ihrer Reichweite – nicht weil jemand die Kontrolle umgeht, sondern weil die Kontrollpunkte nicht mehr dort liegen, wo die Rechnung sie vermutet.</p>
+<p>Für die Praxis ergeben sich drei Fragen, die vor jedem Engagement stehen sollten.</p>
+<p>Erstens: Muss das Modell überhaupt dezentral entstehen? Der stärkste Grund ist nicht der Preis, sondern die Datenhoheit. Wenn Trainingsdaten einzelner Standorte, Kunden oder Kliniken das Haus nicht verlassen dürfen, ist föderiertes Lernen der einzige Weg – und dann ist die Kommunikationsersparnis ein Nebeneffekt. Wer die Daten auf einen Cluster schicken kann, sollte das tun.</p>
+<p>Zweitens: Wie viel Verifikation ist angemessen? Die Antwort hängt davon ab, wie gegnerisch die Teilnehmer sind. Ein eigenes Netz aus Vertragspartnern braucht andere Prüfungen als ein offenes Netz mit Anreizzahlungen.</p>
+<p>Drittens: Gibt es einen Ausstieg? Die meisten Produktionsnetzwerke hängen an einem Betreiber, einer Validierungsrichtlinie und einem Token-Modell. Wenn beides wegfällt, muss der Trainingsstand portierbar sein – Gewichte, Optimiererzustand, Datenpipeline. Ein Vertrag, der den Wechsel auf einen gemieteten Cluster innerhalb von 48 Stunden zusichert, ist billiger als ein abgebrochener Trainingslauf.</p>
+<p>CrowdGPT selbst wird diese Fragen nicht beantworten. Achtzehn aktive Clients sind kein Netzwerk, und ein Modell, dessen eigene Entwickler die Gewichte als fehlerhaft bezeichnen, ist kein Produkt. Aber es zeigt die Richtung: Der Client ist eine einzelne, lesbare Python-Datei, die jeder prüfen kann. Genau das ist der Punkt, an dem dezentrale KI entweder Vertrauen aufbaut – oder scheitert.</p>
+
+    </div>
+
+    
+    <div class="sources">
+        <div class="sources-label">Quellen</div>
+        <ul>
+            
+            <li><a href="https://www.crowdgpt.net/" rel="noopener noreferrer external" target="_blank">CrowdGPT: Projektseite und Status (Stand 06.12.2026)</a></li>
+            
+            <li><a href="https://github.com/Vxtzq/CrowdGPT" rel="noopener noreferrer external" target="_blank">GitHub: Vxtzq/CrowdGPT (Quellcode, Client, Trainingspipeline)</a></li>
+            
+            <li><a href="https://www.theregister.com/ai-and-ml/2026/12/01/crowdgpt-invites-everyone-to-pitch-in-gpu-cycles-for-its-ai-barn-raising-project/" rel="noopener noreferrer external" target="_blank">The Register: CrowdGPT invites everyone to pitch in GPU cycles for its AI barn-raising project (01.12.2026)</a></li>
+            
+            <li><a href="https://t3n.de/news/crowdgpt-ki-training-private-gpus-1776439/" rel="noopener noreferrer external" target="_blank">t3n: CrowdGPT – KI-Training mit privaten GPUs ohne Rechenzentrum (02./05.12.2026)</a></li>
+            
+            <li><a href="https://deepmind.google/blog/decoupled-diloco/" rel="noopener noreferrer external" target="_blank">Google DeepMind: Decoupled DiLoCo – resilient, distributed AI training at scale (23.04.2026)</a></li>
+            
+            <li><a href="https://arxiv.org/abs/2604.21428" rel="noopener noreferrer external" target="_blank">arXiv 2604.21428: Decoupled DiLoCo for Resilient Distributed Pre-training (23.04.2026)</a></li>
+            
+            <li><a href="https://arxiv.org/abs/2311.08105" rel="noopener noreferrer external" target="_blank">Google DeepMind: DiLoCo – Distributed Low-Communication Training of Language Models (2023)</a></li>
+            
+            <li><a href="https://www.primeintellect.ai/blog/opendiloco" rel="noopener noreferrer external" target="_blank">Prime Intellect: OpenDiLoCo (11.07.2024)</a></li>
+            
+            <li><a href="https://www.primeintellect.ai/blog/intellect-2-release" rel="noopener noreferrer external" target="_blank">Prime Intellect: INTELLECT-2 – 32B-Modell über dezentrales RL (Mai 2025)</a></li>
+            
+            <li><a href="https://epoch.ai/gradient-updates/how-far-can-decentralized-training-over-the-internet-scale" rel="noopener noreferrer external" target="_blank">Epoch AI: How far can decentralized training over the internet scale? (2025)</a></li>
+            
+            <li><a href="https://proofoftech.org/blog/decentralized-training-2026" rel="noopener noreferrer external" target="_blank">Proof of Tech: Decentralized training in 2026 – what works, what&#39;s still vapor (10.04.2026)</a></li>
+            
+            <li><a href="https://arxiv.org/html/2412.01152" rel="noopener noreferrer external" target="_blank">arXiv 2412.01152: INTELLECT-1 Technical Report (2024)</a></li>
+            
+            <li><a href="https://distro.nousresearch.com/" rel="noopener noreferrer external" target="_blank">Nous Research: DisTrO – Distributed Training Over-the-Internet</a></li>
+            
+        </ul>
+    </div>
+    
+</main>
+
+
+<footer class="site-footer">
+    <span>&copy; 2026 Die Inferenz</span>
+    <div class="footer-links">
+        <a href="/impressum.html">Impressum</a>
+        <a href="/datenschutz.html">Datenschutz</a>
+        <a href="#top">&uarr; Nach oben</a>
+    </div>
+</footer>
+
+<script>
+(function() {
+    var toggle = document.getElementById('theme-toggle');
+    var root = document.documentElement;
+    function setTheme(t) {
+        root.setAttribute('data-theme', t);
+        localStorage.setItem('theme', t);
+        toggle.textContent = t === 'dark' ? '☀' : '☾';
+        toggle.setAttribute('aria-label', t === 'dark' ? 'Zu hellem Modus wechseln' : 'Zu dunklem Modus wechseln');
+    }
+    var stored = localStorage.getItem('theme');
+    if (stored) {
+        setTheme(stored);
+    } else {
+        toggle.textContent = window.matchMedia('(prefers-color-scheme: dark)').matches ? '☀' : '☾';
+    }
+    toggle.addEventListener('click', function() {
+        var current = root.getAttribute('data-theme');
+        if (!current) { current = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+        setTheme(current === 'dark' ? 'light' : 'dark');
+    });
+})();
+</script>
+
+</body>
+</html>
