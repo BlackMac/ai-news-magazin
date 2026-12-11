@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Die teuerste Zeile im Prompt: Warum die Agenten-Hülle selbst zum Kostenfaktor wird</title>
+    <meta name="description" content="Das KI-Nachrichtenmagazin. Maschinell recherchiert, menschlich relevant.">
+    <link rel="stylesheet" href="/assets/fonts/fonts.css">
+    <link rel="stylesheet" href="/assets/css/main.css">
+    <link rel="alternate" type="application/atom+xml" title="Die Inferenz" href="/feed.xml">
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Direkt zum Inhalt springen</a>
+
+<header class="site-header" role="banner">
+    <div class="site-header-inner">
+        <a href="/index.html" class="site-title">Die Inferenz</a>
+        <nav class="site-nav" aria-label="Hauptnavigation">
+            
+            <a href="/index.html">Alle Ausgaben</a>
+            <a href="/hardware-guide.html">Hardware-Guide</a>
+            <a href="/about.html">Über uns</a>
+            
+            <button class="theme-toggle" id="theme-toggle" aria-label="Farbschema wechseln">&#9790;</button>
+        </nav>
+    </div>
+</header>
+
+
+
+
+
+
+
+<div class="back-nav">
+    <a href="/editions/2026-12-11.html">&larr; Zur&uuml;ck zur Ausgabe vom 11. Dezember 2026</a>
+</div>
+
+<div class="reportage-header" id="top">
+    <p class="reportage-kicker">Reportage</p>
+    <h1 class="reportage-title">Die teuerste Zeile im Prompt: Warum die Agenten-Hülle selbst zum Kostenfaktor wird</h1>
+    
+    <p class="reportage-teaser">Anthropic streicht 80 Prozent des System-Prompts aus Claude Code, Microsoft baut eine Hülle aus 200 Wörtern und einer Shell, und eine Messstudie zeigt: Die Hülle ändert selten, ob ein Agent eine Aufgabe löst – aber oft, was sie kostet. Faktor 2,1 beim selben Modell. Wer Agenten einkauft, verhandelt derzeit über den falschen Teil des Stacks.</p>
+    
+    <p class="reportage-meta">
+        Von Stefan Lange-Hegermann &middot;
+        <time datetime="2026-12-11">11. Dezember 2026</time>
+         &middot; 11 Minuten
+    </p>
+</div>
+
+<main id="main-content" class="reportage-body">
+    <div class="text-body">
+        <h2>Ein Satz, der 23 Prozent kostet</h2>
+<p>Stellen Sie sich ein Callcenter mit 44 Tickets vor. Ein Kunde ruft an, will eine Rückerstattung, der Agent prüft die Bestellung, entscheidet, antwortet. Jetzt fügen Sie dem System eine einzige Zeile hinzu: „Prüfe die Bestellung nach jeder Rückerstattung noch einmal.“ Klingt vernünftig, klingt nach Sorgfalt. Es kostet 23 Prozent mehr pro Ticket – und verbessert das Ergebnis um null.</p>
+<p>Diese Zahl ist keine Schätzung aus einem Blogpost, sondern das Ergebnis eines Experiments, das Anthropic am 8. Dezember veröffentlicht hat. Der Mitarbeiter Lance Martin beschreibt darin, was er „Anti-Muster“ nennt: Angewohnheiten im Bau von KI-Agenten, die früheren Modellgenerationen geholfen haben und heute nur noch Geld verbrennen. Ein Prüfmodell, das jeden einzelnen Werkzeugaufruf kontrolliert, kostet 89 Prozent mehr und liefert keine bessere Genauigkeit. Die Pflicht, Recherche an einen spezialisierten Unteragenten zu delegieren, kostet 55 Prozent mehr. Ein Ausruf wie „sei besonders sorgfältig“ kostet elf Prozent mehr.</p>
+<p>Die Zahlen stammen aus einem bewusst kleinen Testsystem – Anthropic nennt es selbst „Spielzeug-Benchmark“ und räumt ein, dass man die Muster selbst eingebaut hat. Man sollte sie also nicht als Naturgesetze lesen. Aber sie beschreiben ein Problem, das jede Organisation betrifft, die Agenten produktiv einsetzt, und das bisher kaum jemand beziffert hat: Die Hülle um das Modell ist selbst ein Kostenfaktor, und zwar ein wachsender.</p>
+<h2>Was eine „Hülle“ eigentlich ist</h2>
+<p>Der Fachbegriff dafür ist Harness, wörtlich Geschirr oder Gurt. Gemeint ist alles, was ein Sprachmodell umgibt, damit es eine Aufgabe erledigen kann: die Anweisungen, die bei jedem Aufruf mitgeschickt werden, die Beschreibung der Werkzeuge, die es benutzen darf, die Regeln, wann es einen Unteragenten rufen soll, die Grenzen für Zeit und Budget, und die Schleife, die entscheidet, wann die Arbeit fertig ist.</p>
+<p>Das Modell ist austauschbar, die Hülle nicht. Zwei Produkte können dasselbe Modell verwenden und sich in Kosten und Verhalten deutlich unterscheiden – so wie zwei Restaurants mit demselben Lieferanten unterschiedliche Preise haben, weil Küche und Abläufe anders sind.</p>
+<p>Eine Analogie, die bei Vorstandspräsentationen funktioniert: Das Modell ist der Mitarbeiter, die Hülle ist das Onboarding-Handbuch, die Werkzeugkiste und der Vorgesetzte, der nachfragt. Ein Handbuch mit 400 Seiten hilft einem Berufsanfänger. Einem erfahrenen Mitarbeiter nimmt es Zeit und Freiheit. Genau das ist in den vergangenen achtzehn Monaten passiert: Die Modelle sind erfahrener geworden, die Handbücher sind gewachsen.</p>
+<h2>Der Beweis: 80 Prozent weniger Anweisung, gleiche Leistung</h2>
+<p>Anthropic liefert dafür ein ungewöhnlich konkretes Beispiel aus dem eigenen Produkt. Claude Code, die Kommandozeilen-Anwendung des Unternehmens, hat für die aktuellen Modelle über 80 Prozent seines System-Prompts gestrichen – jenen Text, der bei jeder Anfrage mitgeschickt wird. Darunter waren viele feste Regeln. Der Effekt auf Coding-Tests: laut Anthropic nicht messbar.</p>
+<p>Ein unabhängiger Beobachter hat das nachgemessen, und das Ergebnis ist differenzierter, aber im Kern bestätigend. Der Autor des Newsletters sysnote hat vier Versionen von Claude Code gegen einen lokalen Server laufen lassen und die Anfragen mitgeschnitten. Die Kürzung ist real: Beim Modell Opus 5.5 sinkt der System-Prompt von rund 28.400 auf 7.100 Zeichen, das sind etwa 75 Prozent. Der Höchstwert lag im September bei 79,5 Prozent. Die „über 80 Prozent“ aus dem Blog lassen sich mit dieser Messmethode nicht ganz reproduzieren – das Unternehmen nennt die Grundlage seiner Zahl nicht, und Token-Zahlen sind nicht nachprüfbar, weil der Tokenizer nicht öffentlich ist.</p>
+<p>Wichtiger als die exakte Prozentzahl ist eine andere Beobachtung aus derselben Analyse: Der kurze Prompt ist seit Dezember wieder gewachsen. Zwischen September und Dezember kamen rund ein Viertel Zeichen hinzu – eine Datenschutzregel, eine Regel zum Umgang mit eingefügtem Text, eine Regel gegen das Nachbauen bestehender Spiele. Es sind neue Schutzregeln, keine alten Gängelungen. Das zeigt, wie die Balance funktioniert: Struktur verschwindet dort, wo das Modell sie nicht mehr braucht, und entsteht dort neu, wo ein Risiko auftaucht.</p>
+<h2>Die Studie, die den Blick verschiebt</h2>
+<p>Der entscheidende Beitrag zur Debatte kommt nicht von einem Anbieter, sondern von sechs Forschern der UC Berkeley und von Arena. Ihr Paper mit dem Titel „HarnessTax“ – Hüllensteuer – ist am 3. Dezember erschienen und beantwortet die Frage, die bisher niemand systematisch gestellt hatte: Was kostet die Hülle, wenn das Modell feststeht?</p>
+<p>Das Team ließ acht Modelle in drei produktiven Hüllen laufen – Claude Code, Codex und Pi – auf vier Benchmarks für Coding-Aufgaben. Pi ist der interessante Teil: ein offenes System mit genau vier Werkzeugen, bewusst minimal.</p>
+<p>Das Ergebnis in einem Satz: Die Hülle ändert selten, ob eine Aufgabe gelöst wird, aber oft, was sie kostet. Beim Modell Claude Fable 5 auf dem Terminal-Bench 4.0 kostet Claude Code 2,1-mal so viel wie Pi – ohne statistisch nachweisbaren Unterschied in der Erfolgsrate. Pi liegt auf jedem getesteten Benchmark auf der Kosten-Leistungs-Grenze, also der Menge der Lösungen, bei denen man für mehr Erfolg auch mehr zahlen muss.</p>
+<p>Und woher kommt der Aufpreis? Nicht aus einem einzelnen Posten, sondern aus der Summe dessen, was bei jedem Modellaufruf erneut übertragen wird. Beim ersten Aufruf mit Fable 5 trug Claude Code nach Zählung der Autoren 32.000 Eingabe-Token – überwiegend Werkzeugbeschreibungen –, während die eigentliche Aufgabe etwa 600 Token umfasste. Rund 6.000 Token waren Instruktionen. Auf dem kürzeren SWE-bench Lite rief Claude Code 18 seiner 23 Werkzeuge in keinem einzigen Lauf auf; allein ihre Beschreibungen machten 31 Prozent der Kosten aus.</p>
+<p>Das ist der Punkt, an dem aus einer Technikfrage eine Einkaufsfrage wird. Ein Werkzeug, das ein Modell nie benutzt, wird trotzdem bei jedem Schritt mitbezahlt – so als würde man in jedem Meeting das komplette Handbuch der Firma vorlesen, weil ein Punkt daraus vielleicht relevant sein könnte.</p>
+<h2>Was die Anbieter daraus machen</h2>
+<p>Interessant ist, dass beide großen Anbieter unabhängig voneinander in dieselbe Richtung laufen.</p>
+<p>Anthropic hat den Umbau inzwischen auch mechanisch vollzogen. In der aktuellen Claude-Code-Version werden nicht mehr alle Werkzeugbeschreibungen mitgeschickt: Der erste Aufruf enthält zwölf Werkzeuge, elf weitere nur dem Namen nach, und das Modell lädt ihre Beschreibung erst nach, wenn es sie braucht. Nach Zählung von sysnote sank der erste Aufruf dadurch von rund 61.500 auf 49.500 Zeichen – obwohl der System-Prompt in derselben Zeit gewachsen ist.</p>
+<p>Microsoft Research geht weiter. Sein Harness Freehand gibt einem Frontier-Modell eine Laufzeitbeschreibung von etwa 200 Wörtern, genau ein Werkzeug – eine Shell – und die Kontrolle über den eigenen Kontext, dazu ein Messinstrument für Kontext, Kosten und Zeit. In den veröffentlichten Läufen über fünf Domänen und drei Modellfamilien erzielt Freehand nach eigenen Angaben den höchsten Mittelscore (63,2 Prozent), die niedrigsten Kosten pro Aufgabe (3,41 Dollar) und die kürzeste normierte Zeit im Vergleich zu Codex, Claude Code, Gemini CLI, OpenCode, Pi und dem DeepSeek-Harness. Der Vorbehalt gehört dazu: Es sind Herstellerangaben, und ein bewusst minimaler Harness wird gegen produktive Werkzeuge mit größerem Funktionsumfang gestellt.</p>
+<p>Der gemeinsame Nenner ist eine Verschiebung, die man auch außerhalb der KI-Welt kennt: von der Vorschrift zum Ziel. Statt dem Modell zu sagen, in welcher Reihenfolge es arbeiten soll, sagt man ihm, was am Ende wahr sein muss – und lässt es den Weg wählen.</p>
+<h2>Was das für Unternehmen bedeutet</h2>
+<p>Für CEOs und Produktverantwortliche hat die Debatte drei praktische Konsequenzen.</p>
+<p><strong>Erstens: Die Kostenfrage ist eine Architekturfrage, keine Tariffrage.</strong> Wenn zwei Hüllen beim selben Modell um den Faktor 2 auseinanderliegen, dann ist die Verhandlung über den Preis pro Token zweitrangig. Die relevante Kennzahl lautet Kosten pro gelöster Aufgabe, nicht Kosten pro Million Token. Wer nur den Tokenpreis trackt, optimiert die falsche Variable – so wie jemand, der bei einem Umzug die Benzinkosten vergleicht und die Miete für den Lkw ignoriert.</p>
+<p><strong>Zweitens: Regeln, die man vor einem Jahr geschrieben hat, sind technische Schuld.</strong> Der Anthropic-Text formuliert es ungewöhnlich deutlich: Jede Instruktion, jeder Skill, jede Systemnachricht sei „strukturelle Schuld“ – geschrieben, um eine Lücke zu schließen, die das Modell damals hatte. Wer diese Regeln nicht pflegt, zahlt sie weiter, ohne Nutzen. Praktisch heißt das: Ein halbjährlicher Prompt-Audit gehört ins Betriebshandbuch, so wie ein Dependency-Update.</p>
+<p><strong>Drittens: Die Prüfinstanz ist der eigentliche Engpass, nicht das Modell.</strong> Der auffälligste Einzelbefund betrifft nicht Kosten, sondern Verhalten. Anthropic gab dem Agenten ein Budget von 6.000 Token für zwölf Tickets und zeigte ihm einen Countdown. Nichts erzwang das Limit – aber als der Countdown knapp wurde, hörte das Modell auf und schrieb Übergabenotizen, die niemand las. Von den letzten fünf Tickets jeder Schicht wurden 41 Prozent gelöst, gegenüber 100 Prozent bei 40.000 Token. Ein zu knappes Limit ist kein Sicherheitsnetz, sondern eine Selbstblockade – und ein Mensch, der das nicht bemerkt, hat einen Agenten, der ihm systematisch gegen Ende jeder Schicht die Arbeit verweigert.</p>
+<h2>Der Gegenpunkt, den man kennen sollte</h2>
+<p>Es wäre unredlich, aus all dem zu schließen, dass weniger Struktur immer besser ist. Die HarnessTax-Autoren halten fest, dass Erfolgsraten sich zwischen Hüllen gelegentlich doch unterscheiden – dann etwa, wenn eine Hülle große Bilder verarbeitet und eine andere nicht. Und sie zeigen, dass einzelne Komponenten durchaus wirken, nur oft in die falsche Richtung: Schaltet man in Codex die Unteragenten ein, steigen die Kosten auf dem Terminal-Bench 2.0 um das Dreifache, ohne dass die Erfolgsrate besser wird.</p>
+<p>Die richtige Schlussfolgerung ist deshalb nicht „minimalistisch bauen“, sondern „messen, bevor man baut“. Beide Anbieter liefern dafür inzwischen Werkzeuge: Anthropic zwei Prüfkommandos, die Prompt und Harness gegen die eigenen Anti-Muster abgleichen, Microsoft ein offenes Repository mit Benchmarkskripten. In einem kontrollierten Test mit acht absichtlich eingebauten Anti-Mustern senkten die Anthropic-Audits die Kosten um rund 23 Prozent und erhöhten die Genauigkeit leicht.</p>
+<p>Wer diese Werkzeuge nicht benutzt, hat keine Meinung, sondern eine Vermutung. Und Vermutungen sind bei einem Posten, der in manchen Setups die Hälfte der Inferenzkosten ausmacht, ein teurer Luxus.</p>
+<h2>Die eigentliche Verschiebung</h2>
+<p>Hinter dem Prompt-Detail steckt eine Verschiebung, die größer ist als das Thema. Die erste Generation von KI-Produkten hat das Modell als Produkt verkauft und die Hülle als Beiwerk behandelt. Inzwischen ist es umgekehrt: Die Modelle werden ähnlich, die Hülle entscheidet über Kosten, Zuverlässigkeit und Kontrolle. Dass Anthropic den eigenen Prompt um drei Viertel kürzt und Microsoft öffentlich vorrechnet, dass 200 Wörter reichen, ist kein Zeichen dafür, dass die Arbeit verschwindet. Es ist ein Zeichen dafür, dass sie an eine andere Stelle wandert: von der Formulierung zur Messung.</p>
+<p>Für die kommenden zwölf Monate ist die nüchterne Prognose, dass der Wettbewerb sich dorthin verschiebt. Nicht „welches Modell“, sondern „welche Hülle, mit welchen Kosten pro Aufgabe, bei welcher Erfolgsrate“. Und für Einkaufsentscheidungen heißt das: Die Frage, die man dem Anbieter stellt, lautet nicht mehr „Welches Modell nutzen Sie?“, sondern „Zeigen Sie mir Kosten und Erfolgsrate pro Aufgabe, gemessen auf meinen Fällen.“</p>
+
+    </div>
+
+    
+    <div class="sources">
+        <div class="sources-label">Quellen</div>
+        <ul>
+            
+            <li><a href="https://claude.dev/blog/unhobbling-agent-harnesses/" rel="noopener noreferrer external" target="_blank">claude.dev: Unhobbling agent harnesses (Lance Martin, 08.12.2026)</a></li>
+            
+            <li><a href="https://arxiv.org/abs/2612.05657" rel="noopener noreferrer external" target="_blank">arXiv 2612.05657: HarnessTax — How Much Does the Harness Matter for Coding Agents? (03.12.2026)</a></li>
+            
+            <li><a href="https://sysnote.net/news/anthropic-says-claude-code-cut-over-80-of-its-system-prompt-across-four-releases" rel="noopener noreferrer external" target="_blank">sysnote: Anthropic says Claude Code cut over 80% of its system prompt (09.12.2026)</a></li>
+            
+            <li><a href="https://microsoft.github.io/FreeHand" rel="noopener noreferrer external" target="_blank">Microsoft: Freehand — an agent harness that leaves the decisions to the model</a></li>
+            
+            <li><a href="https://www.infoq.com/news/2026/12/anthropic-agent-harnesses/" rel="noopener noreferrer external" target="_blank">InfoQ: Anthropic Urges Developers to Strip Outdated Structure from Agent Harnesses (10.12.2026)</a></li>
+            
+            <li><a href="https://claude.dev/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models/" rel="noopener noreferrer external" target="_blank">claude.dev: The new rules of context engineering for Claude 5 generation models</a></li>
+            
+        </ul>
+    </div>
+    
+</main>
+
+
+<footer class="site-footer">
+    <span>&copy; 2026 Die Inferenz</span>
+    <div class="footer-links">
+        <a href="/impressum.html">Impressum</a>
+        <a href="/datenschutz.html">Datenschutz</a>
+        <a href="#top">&uarr; Nach oben</a>
+    </div>
+</footer>
+
+<script>
+(function() {
+    var toggle = document.getElementById('theme-toggle');
+    var root = document.documentElement;
+    function setTheme(t) {
+        root.setAttribute('data-theme', t);
+        localStorage.setItem('theme', t);
+        toggle.textContent = t === 'dark' ? '☀' : '☾';
+        toggle.setAttribute('aria-label', t === 'dark' ? 'Zu hellem Modus wechseln' : 'Zu dunklem Modus wechseln');
+    }
+    var stored = localStorage.getItem('theme');
+    if (stored) {
+        setTheme(stored);
+    } else {
+        toggle.textContent = window.matchMedia('(prefers-color-scheme: dark)').matches ? '☀' : '☾';
+    }
+    toggle.addEventListener('click', function() {
+        var current = root.getAttribute('data-theme');
+        if (!current) { current = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+        setTheme(current === 'dark' ? 'light' : 'dark');
+    });
+})();
+</script>
+
+</body>
+</html>
