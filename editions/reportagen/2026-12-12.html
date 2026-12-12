@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Der Stempel, der nichts beweist: Was ein Content-Credential über ein Bild sagt – und was nicht</title>
+    <meta name="description" content="Das KI-Nachrichtenmagazin. Maschinell recherchiert, menschlich relevant.">
+    <link rel="stylesheet" href="/assets/fonts/fonts.css">
+    <link rel="stylesheet" href="/assets/css/main.css">
+    <link rel="alternate" type="application/atom+xml" title="Die Inferenz" href="/feed.xml">
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Direkt zum Inhalt springen</a>
+
+<header class="site-header" role="banner">
+    <div class="site-header-inner">
+        <a href="/index.html" class="site-title">Die Inferenz</a>
+        <nav class="site-nav" aria-label="Hauptnavigation">
+            
+            <a href="/index.html">Alle Ausgaben</a>
+            <a href="/hardware-guide.html">Hardware-Guide</a>
+            <a href="/about.html">Über uns</a>
+            
+            <button class="theme-toggle" id="theme-toggle" aria-label="Farbschema wechseln">&#9790;</button>
+        </nav>
+    </div>
+</header>
+
+
+
+
+
+
+
+<div class="back-nav">
+    <a href="/editions/2026-12-12.html">&larr; Zur&uuml;ck zur Ausgabe vom 12. Dezember 2026</a>
+</div>
+
+<div class="reportage-header" id="top">
+    <p class="reportage-kicker">Reportage</p>
+    <h1 class="reportage-title">Der Stempel, der nichts beweist: Was ein Content-Credential über ein Bild sagt – und was nicht</h1>
+    
+    <p class="reportage-teaser">Google lässt seinen KI-Detektor jetzt auch C2PA-Signaturen lesen und verkauft die Prüfung als API. Das klingt nach der Lösung für das Deepfake-Problem. Tatsächlich ist es eine Signatur auf einem Zettel, der beim ersten Skalieren abreißt – und die Frage, die Unternehmen stellen sollten, lautet nicht „Ist das KI?“, sondern „Wer haftet, wenn wir es nicht wissen?“</p>
+    
+    <p class="reportage-meta">
+        Von Stefan Lange-Hegermann &middot;
+        <time datetime="2026-12-12">12. Dezember 2026</time>
+         &middot; 12 Minuten
+    </p>
+</div>
+
+<main id="main-content" class="reportage-body">
+    <div class="text-body">
+        <h2>Ein Häkchen, das mehr verspricht, als es hält</h2>
+<p>Am 10. Dezember hat Google eine kleine Änderung veröffentlicht, die in der Berichterstattung wie eine Produktmeldung aussah: Der SynthID Detector prüft hochgeladene Bilder, Videos und Audioaufnahmen jetzt zusätzlich auf C2PA Content Credentials. Gleichzeitig hat Google Cloud die „Verify AI API“ für Bilder allgemein verfügbar gemacht – eine Schnittstelle, die Pixel auf generative Merkmale untersucht und C2PA-Metadaten ausliest, inklusive Signatur, ausstellender Stelle, Modellname und Bearbeitungsverlauf.</p>
+<p>Für jeden, der in den vergangenen zwei Jahren eine Richtlinie zum Umgang mit KI-Inhalten schreiben musste, ist das die ersehnte Antwort: ein Werkzeug, das sagt, ob ein Bild echt ist. Nur ist es das nicht. Und der Unterschied ist nicht akademisch – er entscheidet darüber, ob ein Unternehmen im Streitfall etwas in der Hand hat.</p>
+<h2>Was in einem Content Credential steht</h2>
+<p>Ein Content Credential ist ein signierter Datensatz, der an eine Datei gehängt wird. Er enthält, wer die Datei erzeugt hat, mit welchen Werkzeugen sie bearbeitet wurde, welche Zwischenschritte es gab und – bei generativer KI – die Erklärung, dass ein Modell sie erzeugt oder verändert hat. Die Signatur stammt von einem Zertifikat, das auf eine der Wurzeln der C2PA-Vertrauensliste zurückführbar sein muss; Prüfwerkzeuge vergleichen gegen diese Liste.</p>
+<p>Die Analogie, die C2PA selbst benutzt, ist das Nährwertetikett. Und sie ist treffend, auch in ihrem problematischen Teil: Ein Etikett beschreibt den Inhalt, es garantiert nicht, dass das Produkt gut ist.</p>
+<p>Der entscheidende Punkt steht in der offiziellen Erklärschrift zur Spezifikation, in Abschnitt 7.2.3, und er ist eine einzige Zeile: „Können die Provenienz-Metadaten entfernt werden? Ja, das können sie.“ Deshalb arbeitet der Standard an „durable Content Credentials“, also haltbaren Nachweisen, die eine harte Bindung – einen kryptografischen Hash – mit einer weichen Bindung kombinieren, etwa einem Wasserzeichen oder Fingerabdruck. Nur: Diese haltbaren Nachweise sind nicht das, was heute standardmäßig in der Datei steckt.</p>
+<p>Was Standard ist, ist ein Hash über die Pixel. Ein einziges verändertes Pixel macht die Signatur ungültig. Das ist die Eigenschaft, die eine böswillige Manipulation entlarvt – und genau dieselbe Eigenschaft entlarvt eine harmlose Größenänderung.</p>
+<h2>Die Messung, die man kennen sollte</h2>
+<p>Im August 2026 hat ein Anbieter für Wasserzeichen-Audits zwei von Google signierte PNG-Dateien durch echte Dienste geschickt und anschließend nachgemessen. Das Ergebnis ist unangenehm eindeutig: Gmail und Google Drive gaben die Dateien byte-identisch zurück, die Prüfsumme war unverändert. Instagram zerstörte das Credential, weil es das PNG in ein JPEG umkodierte. WhatsApp und Telegram gaben – je nach Pfad – beide Antworten: Als Foto verschickt wurde rekomprimiert, Credential und KI-Erklärung waren weg; als Datei oder Dokument verschickt kam dieselbe Datei bitgenau an.</p>
+<p>Dazu kamen vier Operationen an einer Referenzdatei: Umbenennen überlebte, Skalieren auf 50 Prozent zerstörte, Neukodierung als JPEG zerstörte, Screenshot zerstörte, Zuschneiden zerstörte. Kein gradueller Verfall, sondern Auslöschung. Der Screenshot erzeugte dabei die größte Datei – ein schönes Beispiel dafür, dass Dateigröße nichts über Provenienz aussagt.</p>
+<p>Die praktische Konsequenz ist banal und wird trotzdem fast überall übersehen: Die meisten Content-Management-Systeme skalieren Bilder beim Upload. Wer also sorgfältig signiert und dann ein CMS benutzt, das automatisch Vorschaubilder erzeugt, liefert Dateien aus, die nichts mehr beweisen – ohne dass es jemand merkt.</p>
+<p>Und daraus folgt der Satz, den man in jeder Schulung zum Thema wiederholen sollte: Fehlende Provenienz ist kein Beweis für irgendetwas. Sie ist der Normalfall auf fast jedem Weg, den eine Datei zwischen Erstellung und Betrachter nimmt.</p>
+<h2>Die Sicherheitsanalyse</h2>
+<p>Wenn die Signatur schon bei einer Größenänderung bricht, könnte man einwenden: Dann macht man sie eben robuster. Genau das ist der Ansatz der „durable“ Variante. Eine im Juni 2026 überarbeitete Analyse von Forschern der University of Maryland Baltimore County und von Hacker Factor, unter den Autoren ein Mitarbeiter der NSA, hat die Spezifikation in Version 2.2, ausgewählte Prüfimplementierungen und das Konformitätsprogramm untersucht – und kommt zu einem harschen Ergebnis.</p>
+<p>Drei Befunde sind für Einkaufsentscheidungen relevant. Erstens: Erzeuger und Prüfer sind sich über den vertrauenswürdigen Zeitstempel der Signatur nicht einig, was Zeitstempel-Manipulationen erlaubt. Zweitens: Die Regeln zum Zertifikatsrückruf sind so schwach, dass konforme Prüfer Manifeste akzeptieren, die mit bekannt kompromittierten Zertifikaten signiert wurden – womit alle Sicherheitsziele verfehlt sind. Drittens: Der „exclusion range“ im Format erlaubt nachweislich nicht erkennbare Änderungen. Das Konformitätsprogramm zertifiziert Produkte ohne technische Prüfung und ohne definierte Anforderungen.</p>
+<p>Die Autoren formulieren es höflich: C2PA liefere noch nicht die Garantien, die für einen verlässlichen Einsatz nötig seien. Ein Teil ihrer Vorschläge sei inzwischen in Version 2.3 und im Pixel 10 Pro übernommen worden. Man kann das als Zeichen dafür lesen, dass der Standard lernfähig ist. Man kann es auch als Beleg dafür lesen, dass ein Prüfergebnis von 2026 nicht dasselbe ist wie eines aus 2024.</p>
+<h2>Das Etikett als Qualitätssiegel</h2>
+<p>Es gibt einen zweiten Effekt, der nichts mit Kryptografie zu tun hat und der die Praxis vermutlich stärker prägt. Der Informationswissenschaftler Christoph Trattner hat mit Kollegen 6.114 Erwachsene in den USA, Großbritannien und Norwegen befragt und ihnen Nachrichtenfotos mit unterschiedlich ausführlichen Provenienz-Angaben gezeigt. Das Ergebnis: Je mehr das Etikett sagte, desto transparenter fanden Leser das Bild – bis zu zwei Punkte auf einer Sieben-Punkte-Skala. Und, wichtiger: Das Etikett beeinflusste auch zwei Urteile, über die es überhaupt nichts aussagt – wie glaubwürdig das Bild ist und wie sehr man dem Medium vertraut.</p>
+<p>Ein reines Badge ohne Erklärung bewirkte dagegen wenig; bei den amerikanischen Medien stieg das Vertrauen gar nicht. Das ist ein Hinweis für alle, die glauben, ein Häkchen reiche.</p>
+<p>Trattner nennt den Mechanismus „Health Halo“ – den Effekt, den „fettarm“ auf einer Joghurtpackung hat: Der eine Anspruch färbt auf das ganze Produkt ab. Sein Fazit ist unbequem für die Branche: Ein Credential sei eine Zutatenliste, werde aber als Qualitätssiegel gelesen. Ob ein Zuschnitt problematisch ist, hängt davon ab, was weggeschnitten wurde. Ein Credential kann das nicht beurteilen.</p>
+<p>Für Unternehmen heißt das: Wenn Sie ein Zertifikat an Ihre Inhalte hängen, sagen Sie damit auch etwas über sich. Und wenn Sie eines sehen, sagt es nichts darüber, ob der Inhalt stimmt.</p>
+<h2>Der regulatorische Takt</h2>
+<p>Warum das gerade jetzt wichtig wird: Nach der EU-KI-Verordnung müssen Systeme, die vor dem 2. August 2026 auf dem Markt waren, seit dem 2. Dezember 2026 maschinenlesbar kennzeichnen, dass ihre Ausgaben KI-generiert sind. Die Pflicht, Deepfakes offenzulegen, gilt bereits seit August. Damit ist die eine Hälfte des Problems regulatorisch abgehakt – die Markierung synthetischer Inhalte. Die andere Hälfte, die Kennzeichnung dessen, was echt ist, ist technisch nicht gelöst, wird aber bereits ausgerollt.</p>
+<p>Das ist die Lücke, in der Unternehmen derzeit stehen. Eine Kennzeichnungspflicht für KI-Ausgaben lässt sich erfüllen, indem man ein Manifest anhängt. Ob dieses Manifest beim Empfänger ankommt, hängt davon ab, über welchen Kanal die Datei gereist ist – und über Kanäle haben Unternehmen oft keine Kontrolle.</p>
+<h2>Was daraus für die Praxis folgt</h2>
+<p>Erstens: Prüfen Sie Ihren eigenen Weg. Nehmen Sie eine signierte Datei, laden Sie sie in Ihr CMS, holen Sie sie über die Auslieferung zurück und prüfen Sie das Credential erneut. Wenn es weg ist, wissen Sie, an welcher Stelle Sie nachbessern müssen – meist an einer Einstellung, nicht an einem Vertrag.</p>
+<p>Zweitens: Behandeln Sie ein Prüfergebnis als Indiz, nicht als Beweis. Der SynthID Detector und die Verify AI API liefern zwei getrennte Signale – Pixelanalyse und Metadaten – und beide können falsch liegen: Ein Wasserzeichen kann fehlen, weil ein anderes Werkzeug es nie eingebettet hat; ein Manifest kann fehlen, weil ein Messenger rekomprimiert hat. Wer eine Richtlinie schreibt, sollte festhalten, welche Entscheidung an welchem Signal hängt.</p>
+<p>Drittens: Fragen Sie Anbieter nach dem Zeitstempel- und Rückrufverhalten, nicht nur nach „C2PA-Support“. Die Sicherheitsanalyse zeigt, dass die Implementierung entscheidet, nicht das Format. Ein Produkt, das gegen eine veraltete Vertrauensliste prüft, akzeptiert Manifeste, die es nicht sollte.</p>
+<p>Viertens, und das ist der strategische Punkt: Verlassen Sie sich nicht auf Provenienz als Haftungsschutz. Wenn ein Bild in einer Anzeige, einem Bericht oder einem Produktdatenblatt landet, ist die Frage nicht, ob es ein Credential hatte, sondern ob jemand die Quelle geprüft hat. Provenienz ist ein Werkzeug für diese Prüfung. Sie ersetzt sie nicht.</p>
+<p>Google hat mit dem Update einen wichtigen Baustein geliefert: eine Stelle, an der zwei Signale zusammenlaufen, und eine API, die man in eigene Prozesse einbauen kann. Das ist Fortschritt. Aber es ist der Fortschritt eines Etiketts, nicht einer Prüfstelle. Die Entscheidung, ob man dem Bild glaubt, bleibt dort, wo sie immer lag – bei dem, der es veröffentlicht.</p>
+
+    </div>
+
+    
+    <div class="sources">
+        <div class="sources-label">Quellen</div>
+        <ul>
+            
+            <li><a href="https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/" rel="noopener noreferrer external" target="_blank">Google: SynthID Detector adds C2PA content credentials (10.12.2026)</a></li>
+            
+            <li><a href="https://www.theverge.com/ai-artificial-intelligence/1055315/google-synthid-c2pa-ai-images-video" rel="noopener noreferrer external" target="_blank">The Verge: Google&#39;s SynthID Detector is checking for C2PA metadata now (11.12.2026)</a></li>
+            
+            <li><a href="https://spec.c2pa.org/specifications/specifications/2.2/explainer/Explainer.html" rel="noopener noreferrer external" target="_blank">C2PA: Explainer zur Spezifikation 2.2 — „Can the provenance metadata be removed?“</a></li>
+            
+            <li><a href="https://watermarkaudit.com/learn/what-strips-content-credentials" rel="noopener noreferrer external" target="_blank">Watermark Audit: Which platforms strip content credentials? (Messung 13.08.2026)</a></li>
+            
+            <li><a href="https://eprint.iacr.org/2026/804" rel="noopener noreferrer external" target="_blank">Golaszewski et al., IACR ePrint 2026/804: Security Analysis of C2PA and its Implementation</a></li>
+            
+            <li><a href="https://blogs.lse.ac.uk/medialse/2026/12/04/content-credentials-works-that-is-a-reason-to-be-careful-with-them" rel="noopener noreferrer external" target="_blank">Media@LSE: Content credentials works. That is a reason to be careful with them (04.12.2026)</a></li>
+            
+            <li><a href="https://opensource.contentauthenticity.org/docs/conformance/trust-lists" rel="noopener noreferrer external" target="_blank">C2PA: Trust Lists (Conformance-Programm)</a></li>
+            
+        </ul>
+    </div>
+    
+</main>
+
+
+<footer class="site-footer">
+    <span>&copy; 2026 Die Inferenz</span>
+    <div class="footer-links">
+        <a href="/impressum.html">Impressum</a>
+        <a href="/datenschutz.html">Datenschutz</a>
+        <a href="#top">&uarr; Nach oben</a>
+    </div>
+</footer>
+
+<script>
+(function() {
+    var toggle = document.getElementById('theme-toggle');
+    var root = document.documentElement;
+    function setTheme(t) {
+        root.setAttribute('data-theme', t);
+        localStorage.setItem('theme', t);
+        toggle.textContent = t === 'dark' ? '☀' : '☾';
+        toggle.setAttribute('aria-label', t === 'dark' ? 'Zu hellem Modus wechseln' : 'Zu dunklem Modus wechseln');
+    }
+    var stored = localStorage.getItem('theme');
+    if (stored) {
+        setTheme(stored);
+    } else {
+        toggle.textContent = window.matchMedia('(prefers-color-scheme: dark)').matches ? '☀' : '☾';
+    }
+    toggle.addEventListener('click', function() {
+        var current = root.getAttribute('data-theme');
+        if (!current) { current = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+        setTheme(current === 'dark' ? 'light' : 'dark');
+    });
+})();
+</script>
+
+</body>
+</html>
