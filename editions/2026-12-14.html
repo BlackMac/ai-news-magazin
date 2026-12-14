@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Die Inferenz</title>
+    <meta name="description" content="Das KI-Nachrichtenmagazin. Maschinell recherchiert, menschlich relevant.">
+    <link rel="stylesheet" href="/assets/fonts/fonts.css">
+    <link rel="stylesheet" href="/assets/css/main.css">
+    <link rel="alternate" type="application/atom+xml" title="Die Inferenz" href="/feed.xml">
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Direkt zum Inhalt springen</a>
+
+<header class="site-header" role="banner">
+    <div class="site-header-inner">
+        <a href="/index.html" class="site-title">Die Inferenz</a>
+        <nav class="site-nav" aria-label="Hauptnavigation">
+            
+            <a href="/index.html">Alle Ausgaben</a>
+            <a href="/hardware-guide.html">Hardware-Guide</a>
+            <a href="/about.html">Über uns</a>
+            
+            <button class="theme-toggle" id="theme-toggle" aria-label="Farbschema wechseln">&#9790;</button>
+        </nav>
+    </div>
+</header>
+
+
+
+
+
+
+<div class="edition-header" id="top">
+    <div class="edition-meta">
+        <time datetime="2026-12-14">Montag, 14. Dezember 2026</time> &middot; 7 Artikel + Reportage + Tool-Radar + Werkstatt
+    </div>
+    <h1 class="edition-title">Ausgabe vom 14. Dezember 2026</h1>
+    <p class="edition-subtitle">Maschinell recherchiert, menschlich relevant.</p>
+</div>
+
+<main id="main-content" class="site-main">
+
+    <nav class="toc" aria-label="Inhaltsverzeichnis">
+        <h2 class="toc-heading" id="toc-heading">Inhalt dieser Ausgabe</h2>
+        <ul class="toc-list" aria-labelledby="toc-heading">
+            
+            <li>
+                <span class="toc-num" aria-hidden="true">1.</span>
+                <a href="#art-1">
+                    <span class="toc-cat">Forschung · OpenAI gegen Anthropic</span>
+                    <span class="toc-title">Zwölf Manuskripte, 27 Lean-Prüfungen, fünf Fehlschläge: Was von OpenAIs Mathematik-Offensive wirklich steht</span>
+                </a>
+            </li>
+            
+            <li>
+                <span class="toc-num" aria-hidden="true">2.</span>
+                <a href="#art-2">
+                    <span class="toc-cat">Chips · Exportkontrolle</span>
+                    <span class="toc-title">Vierzig gelöschte Revisionen, drei stehen gelassen: Wie Baidus eigener Code 6.144 gesperrte Nvidia-Chips verrät</span>
+                </a>
+            </li>
+            
+            <li>
+                <span class="toc-num" aria-hidden="true">3.</span>
+                <a href="#art-3">
+                    <span class="toc-cat">Politik · USA</span>
+                    <span class="toc-title">Fristen ohne Geld: Was NSPM-19 und Kaliforniens Notfall-Verordnung wirklich anordnen</span>
+                </a>
+            </li>
+            
+            <li>
+                <span class="toc-num" aria-hidden="true">4.</span>
+                <a href="#art-4">
+                    <span class="toc-cat">Infrastruktur · Nvidia</span>
+                    <span class="toc-title">Nvidia verkauft seine Chips nicht mehr — es behält sie: Vera Rubin wird zum Leasingobjekt mit Standortgarantie</span>
+                </a>
+            </li>
+            
+            <li>
+                <span class="toc-num" aria-hidden="true">5.</span>
+                <a href="#art-5">
+                    <span class="toc-cat">China · Halbleiter</span>
+                    <span class="toc-title">Zehn Billionen Parameter auf eigenen Chips: Huaweis Prognose für 2027 ist eine Angebotsentscheidung, keine technische</span>
+                </a>
+            </li>
+            
+            <li>
+                <span class="toc-num" aria-hidden="true">6.</span>
+                <a href="#art-6">
+                    <span class="toc-cat">Märkte · Inflation</span>
+                    <span class="toc-title">Plus 10,5 Prozent: Der Speicherbedarf der KI-Labore ist in den PC-Preisen angekommen</span>
+                </a>
+            </li>
+            
+            <li>
+                <span class="toc-num" aria-hidden="true">7.</span>
+                <a href="#art-7">
+                    <span class="toc-cat">Gesellschaft · Anthropic</span>
+                    <span class="toc-title">490.074 Interviews: Sicherheit ist der meistgenannte Wunsch — aber nur in vier von zwölf Regionen der wichtigste</span>
+                </a>
+            </li>
+            
+            <li class="toc-separator" role="separator" aria-hidden="true"></li>
+            <ul class="toc-specials-row">
+                
+                <li class="toc-special">
+                    <a href="#reportage">
+                        <span class="toc-cat">Reportage</span>
+                        <span class="toc-title">Der blinde Fleck der Aufsicht: Warum Microsoft vor einer Sprache warnt, die kein Mensch liest</span>
+                    </a>
+                </li>
+                
+                <li class="toc-special">
+                    <a href="#tool-radar">
+                        <span class="toc-cat">Tool-Radar</span>
+                        <span class="toc-title">Neue KI-Tools im &Uuml;berblick</span>
+                    </a>
+                </li>
+                <li class="toc-special">
+                    <a href="#werkstatt">
+                        <span class="toc-cat">Werkstatt</span>
+                        <span class="toc-title">YouTube-Empfehlungen</span>
+                    </a>
+                </li>
+                
+            </ul>
+        </ul>
+    </nav>
+
+    
+    <article class="article article--lead" id="art-1" aria-labelledby="art-1-h">
+        <p class="article-kicker">Forschung · OpenAI gegen Anthropic</p>
+        <h2 id="art-1-h">Zwölf Manuskripte, 27 Lean-Prüfungen, fünf Fehlschläge: Was von OpenAIs Mathematik-Offensive wirklich steht</h2>
+        <p class="article-meta">
+            <time datetime="2026-12-13">13. Dezember 2026</time>
+        </p>
+        <p class="article-teaser">Am Samstag hat OpenAI zwölf Papiere veröffentlicht, darunter einen 145-Seiten-Beweis der erweiterten Riemann-Vermutung und einen der abc-Vermutung. Zwei externe Mathematiker haben die Formalisierungen maschinell geprüft: 22 von 27 Aussagen bestehen alle Checks, fünf scheitern an einem Vergleich von Beweistermen. Ob die formalisierten Sätze das sagen, was die Papiere behaupten, hat keiner der beiden Prüfer untersucht.</p>
+        <div class="analysis-label">Hintergrund &amp; Analyse</div>
+        <div class="analysis-body"><p>Der Commit ist amtlich: <code>2c4c41bc</code>, eingereicht am 12. Dezember um 16:59 UTC, Pull Request #8 um 17:24, gemergt um 17:28. 20.053 Dateien, 4,56 Millionen hinzugefügte Zeilen. Der Katalog von <code>openai/math</code> wächst damit von 736 Manuskripten in 376 Ergebnis-Familien auf 748 in 379. Im PR-Text steht ein Satz, den man bei einem Forschungsrelease selten liest: „Lean and Comparator were not run while preparing this PR.“</p>
+<p>Das ist die richtige Reihenfolge für die Bewertung dieses Vorgangs. Erst der Umfang: zwölf Papiere, 1.249 PDF-Seiten, verteilt auf drei Familien. Transzendenz (acht Papiere, u. a. die p-adische Schanuel-Vermutung, 163 Seiten, und eine „effektive Zilber–Pink“-Arbeit, 156 Seiten), diophantische Geometrie (drei, darunter die abc-Vermutung mit 82 Seiten und eine Vojta-Vermutung mit 113 Seiten) und eine einzelne, 145-seitige Arbeit zur erweiterten Riemann-Vermutung. Dazu ein 104-Seiten-Grundlagenpapier namens „Arithmetic tensor geometry“, das OpenAI als eigenständige Theorie präsentiert: Tensoren werden auf Punkten einer Ebene platziert, die Kosten eines geteilten Index entsprechen dem halben Umfang der konvexen Hülle mal dem binären Logarithmus der Wertanzahl. Wer die Theorie nicht prüfen kann, kann auch die darauf gebauten Beweise nicht prüfen — und außerhalb der Firma hat sie bis Sonntag niemand öffentlich rezipiert.</p>
+<h3>Was die Maschine tatsächlich bestätigt hat</h3>
+<p>Die belastbaren Zahlen kommen nicht von OpenAI, sondern von zwei Mathematikern, die freiwillig nachgerechnet haben. Andrew Sutherland (MIT) hat sechs Prüfseiten aufgesetzt und die Läufe ausdrücklich „with Claude Code“ auf einem 192-Kern-AWS-Rechner gefahren. Michael Rubinstein (Waterloo) hat denselben Commit unabhängig geprüft. Geprüft wurde Commit <code>0a7d702b</code> gegen Lean 4.34.1 mit Mathlib <code>d13f23b7</code>.</p>
+<p>Das Ergebnis im Detail: Die erweiterte Riemann-Vermutung besteht 2 von 2 Challenges — 1.081 Module, 199.784 Zeilen, Build in 210 Sekunden, alle Kernel- und lean4lean-Replays sauber; ein zweiter Lauf bei Rubinstein mit 1.083 Modulen in sieben Minuten 28 Sekunden und fünf unabhängigen Checkern kam zum selben Schluss. Schanuels Vermutung besteht 9 von 9 Challenges (5.993 Module, 1,41 Millionen Zeilen). Die p-adischen, Leopoldt-, Zeta- und Perioden-Aussagen bestehen 8 von 8. Die abc-Vermutung besteht 3 von 4. Vojta besteht 0 von 3, Zilber–Pink 0 von 1.</p>
+<p>Entscheidend ist, warum die Fehlschläge fehlschlagen. Es sind keine Mathematikfehler, sondern Beweisterm-Vergleiche bei automatisch generierten Hilfskonstanten: bei abc eine Instanz <code>instIsPrimePolyIdeal</code> mit 7.881 statt 7.688 Zeichen, bei Vojta zwei Instanzen, in denen einmal <code>HenselianLocalRing.toIsLocalRing</code> und einmal <code>ValuationRing.isLocalRing</code> gewählt wurde. Nach Proof-Irrelevanz können solche Unterschiede nicht ändern, was ein Theorem behauptet. Trotzdem bleiben es Fehlschläge, und die Meldung „MIT bestätigt abc-Beweis“ ist falsch: Drei der vier abc-Aussagen sind durch, die vierte nicht.</p>
+<h3>Die Lücke, die beide Prüfer offenlassen</h3>
+<p>Sutherland schreibt auf jeder Seite denselben Satz: „The statements checked are those in OpenAI’s challenge files; whether they say what the papers claim is a separate question, not settled by these checks.“ Das ist der ganze Vorgang in einem Satz. Geprüft wurde, dass 27 formalisierte Aussagen aus ihren Voraussetzungen folgen. Nicht geprüft wurde, dass diese 27 Aussagen die 1.249 Seiten Manuskript abdecken. Sechs Ergebnisse hat OpenAI selbst aus dem Prüfumfang ausgenommen, darunter Mumford–Tate für abelsche Varietäten, die allgemeine Monodromie und die adeligische Vergleichsrechnung der Hodge-Filtrationen.</p>
+<h3>Der Kontext, den man kennen muss</h3>
+<p>Der Zeitpunkt ist kein Zufall. Am 20. November hatte der Anthropic-Mathematiker Levent Alpöge einen Claude-gestützten Beweis der generalisierten Riemann-Vermutung behauptet. Am 7. Dezember legte er acht weitere Behauptungen nach — aber nur als Liste formalisierter Aussagen: 41 Lean-Dateien, 7.424 Zeilen, jede endet auf <code>sorry</code>, also auf einem Platzhalter statt eines Beweises. OpenAI vermerkt in der Fußnote seines Repos, man habe die Ergebnisse zur Kenntnis genommen und wolle „den eigenen Ansatz“ teilen; das ERH-Papier selbst erklärt ausdrücklich, es erhebe „no claims of priority“. Von „Unterbieten“ kann also nur sprechen, wer die Schlagzeile der Berichterstattung zitiert, nicht den Text.</p>
+<p>Die Zunft reagiert entsprechend gereizt. Nestor Guillen (NYU) vergleicht das Vorgehen mit „people running away with stolen electronics in the middle of a riot“ und erwartet, dass der PR-Wert in sechs Monaten weg ist. Daniel Litt (Toronto) sagt schlicht: „Spite has always been one of the factors that motivates people to produce interesting work.“ Der schwerste Satz kommt von David Loeffler, der die neue ERH-Arbeit offenbar nicht mit den Methoden der heutigen Zahlentheorie arbeiten sieht: „It leaves me worrying that maybe everything we number theorists have done in the last 30 years might just have turned out to be irrelevant.“</p>
+<p>Für Entscheider außerhalb der Mathematik ist die Lehre methodisch, nicht mathematisch. Ein formaler Beweis ist ein Prüfobjekt, kein Wahrheitszertifikat — er belegt nur die Übereinstimmung zwischen diesen Aussagen und diesem Beweis. Wer künftig „Lean-verifiziert“ als Qualitätsmerkmal in Produkt- oder Compliance-Kontexten liest, muss die zweite Frage immer mitstellen: Verifiziert wogegen? OpenAIs eigenes README liefert die ehrlichste Einordnung: Die Manuskripte seien „a form of raw research data, rather than polished academic papers“, und „some of the unformalized results could have issues“.</p>
+</div>
+        
+        <div class="sources">
+            <div class="sources-label">Quellen</div>
+            <ul>
+                
+                <li><a href="https://github.com/openai/math/pull/8" rel="noopener noreferrer external" target="_blank">GitHub: openai/math — Pull Request #8 und Commit 2c4c41bc (12.12.2026)</a></li>
+                
+                <li><a href="https://math.mit.edu/~drew/erh/" rel="noopener noreferrer external" target="_blank">Andrew Sutherland (MIT): Lean-Checks für ERH, abc, Schanuel, Vojta</a></li>
+                
+                <li><a href="https://mrubinst.github.io/openai-erh-lean-check/" rel="noopener noreferrer external" target="_blank">Michael Rubinstein (Waterloo): unabhängiger ERH-Check</a></li>
+                
+                <li><a href="https://www.scientificamerican.com/article/math-war-erupts-as-openai-undercuts-anthropic-proof-claims/" rel="noopener noreferrer external" target="_blank">Scientific American: Math war erupts as OpenAI undercuts Anthropic proof claims (13.12.2026)</a></li>
+                
+                <li><a href="https://the-decoder.com/math-professor-calls-openais-new-extended-riemann-hypothesis-proof-a-psychedelic-dream-conjured-up-by-a-superhuman-ai/" rel="noopener noreferrer external" target="_blank">The Decoder: Mathematiker nennt OpenAIs ERH-Beweis einen „psychedelic dream“ (13.12.2026)</a></li>
+                
+                <li><a href="https://www.unite.ai/openai-adds-12-manuscripts-claiming-riemann-and-abc-proofs/" rel="noopener noreferrer external" target="_blank">Unite.AI: OpenAI adds 12 manuscripts claiming Riemann and abc proofs (12.12.2026)</a></li>
+                
+            </ul>
+        </div>
+        
+    </article>
+    
+    <article class="article" id="art-2" aria-labelledby="art-2-h">
+        <p class="article-kicker">Chips · Exportkontrolle</p>
+        <h2 id="art-2-h">Vierzig gelöschte Revisionen, drei stehen gelassen: Wie Baidus eigener Code 6.144 gesperrte Nvidia-Chips verrät</h2>
+        <p class="article-meta">
+            <time datetime="2026-12-13">13. Dezember 2026</time>
+        </p>
+        <p class="article-teaser">In fünf Pull Requests von Baidu PaddlePaddle stand die Testhardware im Klartext: „B30Z“, Compute-Capability 10.3, CUDA 13.2. Am 11. Dezember wurden zwischen 09:32 und 10:17 UTC mehr als 40 Body-Revisionen gelöscht. Aus 768 Knoten mal acht GPUs werden 6.144 Chips — dreimal so viele, wie DeepSeek für V3 nutzte. Und drei gemergte Commits mit „B30Z“ stehen bis heute unverändert im Hauptzweig.</p>
+        <div class="analysis-label">Hintergrund &amp; Analyse</div>
+        <div class="analysis-body"><p>Der Vorgang lässt sich auf die Minute datieren, und das ist sein eigentlicher Wert. Im Repository von PaddlePaddle, Baidus hauseigenem Deep-Learning-Framework, veröffentlichte der Entwickler AlAuAu am 23. November den Pull Request #79974 mit dem Titel „[Distributed] Add NCCL one-sided communication primitives to ProcessGroupNCCL“. Darin stand ein Abnahmeprotokoll: Der Build sei auf „4 机 × 8 卡（B30Z，CUDA 13.2，NCCL 2.31）“ verifiziert worden — vier Knoten, acht Karten, B30Z, im echten Trainingslauf, bit-identisch über 32 Karten. Der Pull Request wurde am 25. November gemergt.</p>
+<p>Am 11. Dezember, zwischen 09:32 und 10:17 UTC, passierte etwas anderes. Innerhalb von 45 Minuten wurden über die GitHub-API mehr als 40 Body-Revisionen aus fünf Pull Requests gelöscht — #79974, #79976, #79973, #79964 und weitere. Die Bodies sind heute <code>null</code>; die Bearbeitungshistorie bleibt abrufbar, weil GitHub gelöschte Revisionen nicht entfernt. Es war keine Löschung in drei Minuten, wie es in der ersten Berichterstattung hieß, sondern ein Scrubbing über zwei Wellen: eine am 11. Dezember, eine weitere am 13. Dezember zwischen 05:37 und 11:22 UTC, in der Revisionsketten von Operator-PRs verschwanden, darunter solche mit dem String „B30Z (sm_103)“.</p>
+<h3>Was B30Z ist</h3>
+<p>„B30Z“ existiert in Nvidias Produktkatalog nicht. Nvidias Compute-Capability-Tabelle führt 10.3 ausschließlich für B300 und GB300. Dass B30Z ein Alias für genau diese Klasse ist, stützt sich auf drei voneinander unabhängige Indizien. Erstens die Kennung: Mehrere der gelöschten Zeilen tragen „sm_103“ beziehungsweise „SM 10.3“ — ein Wert, den nur B300 und GB300 melden. Zweitens der Stack: CUDA 13.2 mit <code>CUDA_ARCH_BIN="90 100 103"</code> passt zu Blackwell Ultra, nicht zu einer abgespeckten China-Variante. Drittens die Doku: Baidu nennt für B30Z 275 Gigabyte Speicher pro Chip, nahe an den 288 Gigabyte des B300 und weit über den 144 Gigabyte, die für die China-Variante B30A berichtet werden. Für die Alias-Praxis gibt es einen Präzedenzfall: Alibaba listet B300-Karten in öffentlichem Code als „L20D“, so der Research-Blog Promontory Labs.</p>
+<p>Das Muster ist kein Einzelfall, sondern seit Wochen in Baidus Code sichtbar. 34 GitHub-Threads in Paddle-Repositories nennen B30Z zwischen Ende Juli und Anfang Dezember, 13 davon zusammen mit <code>sm_103</code>, verteilt über zwölf Accounts. Und der Scrub war unvollständig: Drei gemergte Commits stehen bis heute unverändert im Hauptzweig — <code>785b2a10</code> vom 14. Oktober mit einem Benchmark-Vergleich „B30Z fp32 vs torch“, <code>44d1364b</code> vom 12. November („On B30Z this is 16-68% faster than the old kernel“) und <code>ca502c9a</code> vom 8. Dezember („measured on a B30Z GPU node“).</p>
+<h3>Die Zahl, die niemand geloggt hat</h3>
+<p>Die vielzitierte Zahl 6.144 steht in keinem der heute erreichbaren Dokumente. Sie ist eine Rechnung: In einem der gelöschten Texte stand „768 节点 B30Z“ — 768 Knoten. Bei acht GPUs pro Knoten ergibt das 6.144 Chips, dreimal so viele Einheiten, wie DeepSeek für sein V3-Modell auf 2.048 H800 trainierte. Der OpenAI-Forscher Pavan (@pavanperhaps, heute @cantworkitout) hatte die Zeile vor der Löschung fotografiert; Tom's Hardware hat die Aufnahme am 13. Dezember ausgewertet. Die Zeile selbst ist heute nicht mehr auffindbar — auch MLQ.ai fand sie nicht in der Revisionshistorie.</p>
+<p>Ähnlich unbestätigt bleibt das Modell. „ERNIE-5.5-Omni-Flash“ taucht ausschließlich in der Leak-Berichterstattung auf: kein Release-Post auf ernie.baidu.com, kein Hugging-Face-Modell, keine Erwähnung in Qianfan-Modelllisten. Öffentlich belegt ist nur das Geschwister ERNIE 5.5 Flash Preview vom 11. November — ein MoE mit 280 Milliarden Gesamt- und 14 Milliarden aktiven Parametern, eine Million Token Kontext, Apache 2.0.</p>
+<h3>Der Vergleich, der die Größe zeigt</h3>
+<p>Was der Fund nicht klärt, ist der Ort. Die Regeln sind geografisch gefasst; ein chinesisches Unternehmen darf B300-Rechenzeit legal mieten, solange die Server im Ausland stehen. Alibaba betreibt GB300 in Johor, Malaysia, für Moonshots Kimi. Erst im November haben die USA den Versuch unternommen, auch diese Fernzugriffe zu beschränken: Die am 19. November veröffentlichte Interim Final Rule schreibt eine Lizenzpflicht vor, wenn ein Rechenzentrum weltweit mehr als zwölf Millionen aggregierte TPP an Firmen mit Hauptsitz in China oder Macau liefert. 6.144 Chips sind allerdings keine Mietquote, sondern ein Cluster — und Blackwell-Hardware ist in diesem Jahr bei mehr als einem Dutzend chinesischer Firmen im Festland nachgewiesen worden, darunter im Netz der staatlichen China Telecom. Die Angaben zu Schwarzmarktpreisen schwanken zwischen 2,7 und 3,4 Millionen Dollar pro Rack und taugen deshalb nicht als Beleg.</p>
+<h3>Warum das für Einkauf und Compliance zählt</h3>
+<p>Der Fall zeigt, wie Exportkontrolle faktisch geprüft wird: nicht durch Zollpapiere, sondern durch Abnahmeprotokolle in Pull Requests, Compute-Capability-Kennungen und CUDA-Architekturlisten. Wer Chips betreibt, hinterlässt Spuren in der Software — und die Software ist öffentlich. Forscher arbeiten zusätzlich an statistischen Verfahren, die aus den Gewichten eines Modells auf die Trainingshardware schließen.</p>
+<p>Für Einkauf und Compliance verschiebt sich damit die Beweislast. Wer Rechenkapazität bei einem Anbieter bucht, dessen Herkunft unklar ist, bucht ein Rechtsrisiko mit — und die US-Regeln adressieren inzwischen den Fernzugriff, nicht nur die Lieferung. Die praktische Konsequenz ist unangenehm banal: Zertifizierungen sollten nicht nur den Standort des Rechenzentrums nennen, sondern auch, wer Eigentümer der Hardware ist und welche Nachweise über ihre Herkunft existieren.</p>
+<p>Offen bleibt die Stellungnahme der Beteiligten. Weder Baidu noch Nvidia haben den Vorgang bis Redaktionsschluss kommentiert; Nvidia hatte Chip-Schmuggel zuletzt als „a drop in the bucket“ bezeichnet. Was bleibt, ist eine Beweislage mit zwei Ebenen: Die Hardware-Klasse ist durch Code belegt, der Standort nicht, und der Exportverstoß ist damit eine Schlussfolgerung, keine Feststellung.</p>
+</div>
+        
+        <div class="sources">
+            <div class="sources-label">Quellen</div>
+            <ul>
+                
+                <li><a href="https://www.tomshardware.com/tech-industry/artificial-intelligence/deleted-github-bug-report-posts-suggest-baidu-trained-ai-models-on-6-144-banned-nvidia-b300-gpus-disguised-b30z-cluster-packs-3x-the-chips-deepseek-used-for-v3" rel="noopener noreferrer external" target="_blank">Tom&#39;s Hardware: Deleted GitHub bug report posts suggest Baidu trained AI models on 6,144 banned Nvidia B300 GPUs (13.12.2026)</a></li>
+                
+                <li><a href="https://twitter.com/cantworkitout/status/2131292951951315190" rel="noopener noreferrer external" target="_blank">X: Pavan (@cantworkitout) zu den gelöschten PaddlePaddle-Zeilen (11.12.2026)</a></li>
+                
+                <li><a href="https://www.tomshardware.com/tech-industry/artificial-intelligence/new-us-rules-aim-to-restrict-remote-access-to-ai-servers-and-infrastructure-seeks-to-combat-cloud-rental-workarounds-to-gpu-export-controls" rel="noopener noreferrer external" target="_blank">Tom&#39;s Hardware: US-Regeln beschränken Fernzugriff auf KI-Server (November 2026)</a></li>
+                
+                <li><a href="https://www.tomshardware.com/tech-industry/policy/nvidia-cracks-down-on-overseas-cloud-ai-gpu-rentals-for-china-partners-face-51-percent-non-chinese-quota-as-black-market-b300-rack-prices-surge-to-usd2-8-million" rel="noopener noreferrer external" target="_blank">Tom&#39;s Hardware: B300-Racks im Schwarzmarkt bei 2,8 Mio. Dollar</a></li>
+                
+            </ul>
+        </div>
+        
+    </article>
+    
+    <article class="article" id="art-3" aria-labelledby="art-3-h">
+        <p class="article-kicker">Politik · USA</p>
+        <h2 id="art-3-h">Fristen ohne Geld: Was NSPM-19 und Kaliforniens Notfall-Verordnung wirklich anordnen</h2>
+        <p class="article-meta">
+            <time datetime="2026-12-12">12. Dezember 2026</time>
+        </p>
+        <p class="article-teaser">Am Freitag hat Trump ein Memorandum unterzeichnet, das jede US-Zivilbehörde zwingt, binnen 30 Tagen alle internetzugewandten Systeme zu inventarisieren und binnen 90 Tagen zu bewerten. Am selben Tag verordnete Kalifornien, schwache Verschlüsselung binnen 72 Stunden auszumustern — und Maryland rief den Notstand aus, weil das Arbeitslosenportal seit Dienstag dunkel ist. Drei Dokumente, drei Ebenen, ein Muster: Vorbereitung statt Befugnis.</p>
+        <div class="analysis-label">Hintergrund &amp; Analyse</div>
+        <div class="analysis-body"><p>Die drei Dokumente vom 11. Dezember lesen sich wie ein Koordinationsprotokoll, das niemand koordiniert hat. Das Weiße Haus veröffentlichte NSPM-19, „Strengthening American Cybersecurity in the Era of Super Intelligence“. Kalifornien veröffentlichte die Executive Order N-16-26. Maryland veröffentlichte EO 01.01.2026.23, eine Notstandserklärung. Alle drei reagieren auf dieselbe Woche, in der mindestens neun Bundesstaaten ihre Arbeitslosenportale vom Netz nehmen mussten.</p>
+<h3>Das Memorandum: präzise Fristen, kein Geld</h3>
+<p>NSPM-19 ist der belastbarste Text, weil er prüfbare Termine setzt. Jede Bundesbehörde muss binnen 15 Tagen einen „Action Officer“ benennen, binnen 30 Tagen ein „dynamically maintained inventory“ aller internetzugewandten IT- und OT-Systeme anlegen — ausdrücklich mit automatisierten Discovery-Verfahren —, binnen 60 Tagen die „high-impact systems“ nach FIPS 200 identifizieren und binnen 90 Tagen eine umfassende Risikobewertung jedes Systems abschließen. Danach bleibt eine von drei Optionen: beheben, dokumentierte Kontrollen implementieren oder „remove any internet exposure that is not operationally necessary“. Binnen zwölf Monaten soll eine Roadmap veraltete Systeme ersetzen.</p>
+<p>Ebenso präzise ist, was das Memorandum nicht tut. Es verpflichtet niemanden, Frontier-Modelle einzusetzen; es erlaubt ihren Gebrauch „as authorized, appropriate, and effective“. Es bindet nur zivile Behörden, militärische Departements sind ausgenommen. Und es enthält keinen einzigen Dollar zusätzlicher Mittel — durchgehend steht der Vorbehalt „subject to the availability of appropriations“. Die Leitung liegt beim National Cyber Director, nicht bei CISA. Die einzige Verbindung zu den Bundesstaaten ist ein Prüfauftrag: Binnen 60 Tagen soll geprüft werden, ob Förderprogramme an „minimum, risk-based cybersecurity practices“ geknüpft werden können. Mehrere US-Medien formulierten das als bereits geltende Bedingung; im Text steht sie nicht.</p>
+<h3>Kalifornien: eine Verordnung, die auf ein Gesetz wartet</h3>
+<p>Deutlicher wird die Lücke in Sacramento. Die EO N-16-26 trägt im Wortlaut selbst den Vorbehalt, sie sei „designed to facilitate orderly shutdowns in case of emergency and be implemented quickly with authorizing legislation“. Sie schafft also keine Abschaltbefugnis und keine Obergrenze für rekursive Selbstverbesserung — sie bereitet beides vor. Konkret: Das California Department of Technology muss staatliche Stellen binnen 72 Stunden anweisen, bekannte schwache Verschlüsselungsverfahren auszumustern und durch Verfahren zu ersetzen, die gegen KI- und Quantenangriffe robust sind. Das Office of Emergency Services soll Leitlinien für „risk containment“ bei großen Frontier-Entwicklern erarbeiten, das Justizministerium ist um Unterstützung gebeten. Die Begründung nennt ausdrücklich „agents escaping human control“ und „the lack of action by the federal government“.</p>
+<p>Die Befugnisse sollen aus zwei Gesetzen kommen, die am 7. Dezember eingebracht wurden. AB 1 („ASSURE Act“, Rebecca Bauer-Kahan) würde Cal OES erlauben, per Notfallanordnung „the training, use, or release of a model“ auszusetzen, und die Meldefrist für Vorfälle von 15 Tagen auf 24 Stunden verkürzen. SB 27 („Keeping Human Control of AI Act“, Josh Becker) würde Compute-Obergrenzen für Frontier-Forschung erlauben.</p>
+<h3>Maryland: der Notstand als Betriebszustand</h3>
+<p>In Maryland ist aus Vorbereitung ein Zustand geworden. Gouverneur Wes Moore erklärte am 11. Dezember den Notstand, weil eine „overwhelming wave of cybersecurity incidents powered by artificial intelligence“ kritische Infrastruktur und Sozialsysteme treffe. Das Arbeitslosenportal BEACON ist seit dem 9./10. Dezember offline; nach Angaben des Arbeitsministeriums hatten rund 90 Prozent der laufenden Antragsteller ihre Unterlagen vorher eingereicht und wurden ausgezahlt. Die Nationalgarde wurde in Staatsdienst gestellt, weitere Spezialisten wurden für Montag erwartet. Ein Wiederanlaufdatum gibt es nicht.</p>
+<p>Was fehlt, ist der Beweis. Das US-Arbeitsministerium bestätigt eine koordinierte Ermittlung seines Generalinspektors, nennt aber keine Zahl betroffener Staaten; die „17 Staaten“ stammen von einem anonymen Beamten gegenüber AP. Bestätigt sind Datenabflüsse in New Jersey (112 Personen) und South Carolina (rund 2.400 Beschäftigte). Die Social Security Administration hat ihre Verbindungen zu den State-Systemen vorübergehend gekappt. Eine KI-Beteiligung ist bis heute nicht forensisch belegt — NPR zitiert einen Eingeweihten mit „We don’t have definitive proof, but it’s absolutely coming up during these meetings“.</p>
+<p>Das Muster ist dennoch eindeutig, und es ist für europäische Unternehmen übertragbar: Der Bund schreibt Inventar und Fristen, während die operativ Betroffenen ohne Wiederanlaufplan dastehen. Wer nach dieser Woche einen Notfallplan für KI-Systeme als Papierübung betrachtet, hat die Reihenfolge der Ereignisse nicht gelesen. Die Fristen beginnen im Januar 2027; die Portale sind es schon jetzt nicht.</p>
+</div>
+        
+        <div class="sources">
+            <div class="sources-label">Quellen</div>
+            <ul>
+                
+                <li><a href="https://www.whitehouse.gov/presidential-actions/2026/12/national-security-presidential-memorandum-nspm-19/" rel="noopener noreferrer external" target="_blank">White House: NSPM-19 — Strengthening American Cybersecurity in the Era of Super Intelligence (11.12.2026)</a></li>
+                
+                <li><a href="https://www.gov.ca.gov/wp-content/uploads/2026/12/N-16-26-AI-Implementation.FINAL-SIGNED.pdf" rel="noopener noreferrer external" target="_blank">Gov. of California: Executive Order N-16-26 (PDF, 11.12.2026)</a></li>
+                
+                <li><a href="https://governor.maryland.gov/news/press-releases/governor-moore-declares-state-emergency-protect-marylanders-against-recent-ai-driven-cyber-inc" rel="noopener noreferrer external" target="_blank">Gov. of Maryland: Declaration of a State of Emergency, EO 01.01.2026.23 (11.12.2026)</a></li>
+                
+                <li><a href="https://www.dol.gov/index.php/newsroom/releases/osec/osec20261211-0" rel="noopener noreferrer external" target="_blank">US Department of Labor: Statement zur Ermittlung des OIG (11.12.2026)</a></li>
+                
+                <li><a href="https://statescoop.com/at-least-7-state-unemployment-systems-remain-offline-after-cyberattacks-leveraged-by-ai/" rel="noopener noreferrer external" target="_blank">StateScoop: At least 7 state unemployment systems remain offline (10.12.2026)</a></li>
+                
+                <li><a href="https://thenextweb.com/news/trump-ai-cyber-memo-agencies-internet-systems" rel="noopener noreferrer external" target="_blank">The Next Web: Trump orders US agencies to use AI to find their own cyber weak spots (13.12.2026)</a></li>
+                
+                <li><a href="https://www.npr.org/2026/12/12/nx-s1-6073189/hackers-target-state-services-like-payroll-and-unemployment-as-ai-exposes-flaws" rel="noopener noreferrer external" target="_blank">NPR: Hackers target state services as AI exposes flaws (12.12.2026)</a></li>
+                
+            </ul>
+        </div>
+        
+    </article>
+    
+    <article class="article" id="art-4" aria-labelledby="art-4-h">
+        <p class="article-kicker">Infrastruktur · Nvidia</p>
+        <h2 id="art-4-h">Nvidia verkauft seine Chips nicht mehr — es behält sie: Vera Rubin wird zum Leasingobjekt mit Standortgarantie</h2>
+        <p class="article-meta">
+            <time datetime="2026-12-12">12. Dezember 2026</time>
+        </p>
+        <p class="article-teaser">In einer geschlossenen Anhörung des Repräsentantenhauses hat Jensen Huang am Donnerstag angekündigt, Nvidia werde Vera-Rubin-Systeme an regionale Cloud-Anbieter nur noch vermieten — mit Eigentum über die gesamte Lebensdauer, physischen Inspektionen und Offenlegung der Endnutzer. Der Satz, der den Strategiewechsel erklärt, ist eine Selbstkritik: Dieses Modell hätte die Megaspeed-Bedenken adressiert.</p>
+        <div class="analysis-label">Hintergrund &amp; Analyse</div>
+        <div class="analysis-body"><p>Die Ankündigung steht in einer vorbereiteten Erklärung für das House Permanent Select Committee on Intelligence, nicht in einer Pressemitteilung — und das ist Teil der Botschaft. Am 10. Dezember sagte Jensen Huang in geschlossener Runde: „For regional cloud providers, we plan to adopt an end-to-end compliance business model … NVIDIA will supply complete, integrated computer systems and retain ownership of them for their entire useful life, giving us visibility into where every system is and who is using it.“ Ab sofort, so Huang weiter, werde Vera Rubin regionalen Cloud-Anbietern „only under this framework“ angeboten. Der Satz, der das Modell zusammenhält: „A cloud provider cannot resell systems it does not own.“</p>
+<p>Operativ hängt daran ein Paket, das eher an Exportkontrolle als an Vertrieb erinnert: periodische physische Inspektionen, die Nvidia-Software „Fleet Intelligence“ zur Verifikation von GPU-Identität und Standort, Offenlegung der Endnutzer gegenüber Nvidia, eine vorherige US-Handelslizenz wo nötig — und ein Intelligence-Team, das Erkenntnisse mit der US-Regierung teilt. Seit dem 30. November ist Fleet Intelligence für nicht-amerikanische Neoclouds ohnehin verpflichtend; Nvidia spricht von über 100.000 erfassten Rechenzentrums-GPUs.</p>
+<h3>Warum jetzt</h3>
+<p>Die Begründung liefert Huang selbst. Nvidias Chips seien „regrettably“ nach China umgeleitet worden, sagte er; und: „Had this model been in place, it would have addressed the diversion concerns raised about Megaspeed.“ Megaspeed ist jene Singapur-Firma, deren Managerin Alice Huang im Zentrum eines Umgehungsverdachts stand und deren verbundene Firmen im November unter US-Handelsembargo fielen. Nvidia gibt mit der Ankündigung einen Teil seiner Unabhängigkeit auf, um die politische Debatte zu beenden — und bindet gleichzeitig die eigene Hardware enger an sich.</p>
+<p>Was in der Erklärung fehlt, ist alles Kaufmännische: Preise, Laufzeiten, Erlösbeteiligungen, Bilanzierung. Genau dort liegen die offenen Fragen. Nvidias Quartalsbericht (Geschäftsjahr 2027, Stichtag 25. Oktober) weist 115,8 Milliarden Dollar Umsatz aus, davon 107,6 Milliarden im Rechenzentrumsgeschäft. Das Anlagevermögen beträgt dagegen nur 19,2 Milliarden Dollar. Wenn Nvidia Chips künftig behält, wächst diese Position — aus einem Komponentenverkäufer wird ein Leasinggeber mit Abschreibungsprofil und Restwertrisiko.</p>
+<h3>Was das für die Neoclouds bedeutet</h3>
+<p>Der zweite Effekt betrifft die Kunden. Nvidias eigene Zusagen an Cloud-Dienste sind von 36 auf 32 Milliarden Dollar gesunken; der Bericht vermerkt, ein „substantial majority“ davon sei noch nicht wirksam. Die Garantien summierten sich auf maximal 118 Milliarden Dollar Bruttoexposure, davon 105 Milliarden für das Gemeinschaftsprojekt mit SB Energy und OpenAI in Ohio. Gleichzeitig steht im CFO-Kommentar der bemerkenswert offene Satz, Neoclouds und Frontier-Labore sähen „extraordinary demand“, aber viele wüchsen „faster than their balance sheets and long-term credit profiles can support“. Bis heute habe man keine Zahlung aus Garantien geleistet.</p>
+<p>Die Wirkung ist gegensätzlich, je nach Größe des Anbieters. The Information beschreibt sie als Rettung für kleinere Clouds: Wer kein Kapital für Chips aufbringen muss, bekommt Zugang trotz geschlossener Kreditmärkte. Für die finanzstarken Anbieter ist es das Gegenteil — sie hatten darauf gewettet, dass schwächere Wettbewerber in den nächsten Jahren ausbluten. Ein Mietmodell verschiebt den Wettbewerb damit von der Bilanz auf den Betrieb: Strom, Netzanschluss, Auslastung. Und es verschiebt das Risiko zu Nvidia, das künftig Restwerte und Abschreibungen trägt, zusätzlich zu 118 Milliarden Dollar Garantien.</p>
+<p>Die Analysten sind gespalten, und ihre Bilder sind brauchbarer als jede Bilanzprognose. Dan Ives von Yorkville Ives erwartet, dass „many customers would push back on this model and want ownership rather than rentals. They want to own the AI house and not have a few years in the Nvidia AI hotel.“ Patrick Moorhead von Moor Insights sieht das Motiv anders: „The trade-off works for Nvidia, but recurring revenue isn’t the reason it’s doing this. Control is.“ Nigel Green von deVere formuliert die Konsequenz für die Kunden: „If Nvidia keeps the hardware, every overseas cloud provider running its chips becomes a tenant. And tenants don’t set the rent.“</p>
+<p>Drei Punkte sollten Unternehmen aus der Ankündigung mitnehmen. Erstens ist „regional cloud provider“ nicht definiert — Huang hat keine Liste geliefert, und große US-Hyperscaler sind nach übereinstimmenden Berichten nicht betroffen. Zweitens wird Standortnachweis damit zum Vertragsbestandteil: Wer europäische Datenresidenz zusagt, sollte klären, ob der Anbieter die Hardware besitzt oder mietet — und wer die Inspektionsdaten sieht. Drittens ist der Präzedenzfall größer als das Produkt: Ein US-Konzern baut eine technische Durchsetzungsschicht in seine Hardware ein, um Exportpolitik zu vollziehen. Das werden andere Märkte kopieren, und nicht nur für Chips.</p>
+</div>
+        
+        <div class="sources">
+            <div class="sources-label">Quellen</div>
+            <ul>
+                
+                <li><a href="https://www.courthousenews.com/wp-content/uploads/2026/12/jensen-huang-house-intel-cmte-opening-statement.pdf" rel="noopener noreferrer external" target="_blank">Nvidia: Erklärte Stellungnahme von Jensen Huang vor dem House Intelligence Committee (10.12.2026, PDF)</a></li>
+                
+                <li><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=0001045810&amp;type=10-Q" rel="noopener noreferrer external" target="_blank">Nvidia: Quartalsbericht Q3 GJ2027 (10-Q, eingereicht 09.12.2026)</a></li>
+                
+                <li><a href="https://www.theinformation.com/articles/nvidias-shift-renting-chips-slow-neocloud-shakeout" rel="noopener noreferrer external" target="_blank">The Information: Nvidia&#39;s shift to renting out chips could slow neocloud shakeout (13.12.2026)</a></li>
+                
+                <li><a href="https://nvidianews.nvidia.com/news" rel="noopener noreferrer external" target="_blank">Nvidia: Fleet-Intelligence-Pflicht für Neoclouds (30.11.2026)</a></li>
+                
+                <li><a href="https://s201.q4cdn.com/141608511/files/doc_financials/2027/q3/CFO-Commentary.pdf" rel="noopener noreferrer external" target="_blank">Nvidia: CFO-Commentary zum Quartalsbericht Q3 GJ2027</a></li>
+                
+            </ul>
+        </div>
+        
+    </article>
+    
+    <article class="article" id="art-5" aria-labelledby="art-5-h">
+        <p class="article-kicker">China · Halbleiter</p>
+        <h2 id="art-5-h">Zehn Billionen Parameter auf eigenen Chips: Huaweis Prognose für 2027 ist eine Angebotsentscheidung, keine technische</h2>
+        <p class="article-meta">
+            <time datetime="2026-12-13">13. Dezember 2026</time>
+        </p>
+        <p class="article-teaser">Auf der Ascend-Konferenz am 12. Dezember sagte Huawei-Vizepräsident Zhang Xiwei, chinesische Modelle würden 2027 von einer auf zehn Billionen Parameter springen — trainiert auf Ascend statt auf Nvidia. Bemerkenswerter als die Zahl ist der Nebensatz: Modelle dieser Größe seien bereits nativ auf Ascend trainiert und als Open Source veröffentlicht worden.</p>
+        <div class="analysis-label">Hintergrund &amp; Analyse</div>
+        <div class="analysis-body"><p>Die Zahl fällt in einem Nebensatz, und sie ist der eigentliche Inhalt: Chinesische Grundlagenmodelle würden 2027 von einer Billion auf zehn Billionen Parameter wachsen, sagte Zhang Xiwei am 12. Dezember auf der Ascend Open-Source Software Conference. Zhang ist Vizepräsident von Huawei und Präsident der Computing Product Line — also der Mann, der die Chips verantwortet, auf denen das passieren soll. Die Meldung wurde zuerst von Jiemian verbreitet und am 13. Dezember international aufgegriffen.</p>
+<p>Parameterzahlen sind seit zwei Jahren ein schlechter Qualitätsindikator, und niemand weiß das besser als die chinesischen Labore, die mit sparsamen MoE-Architekturen und kleinen aktiven Pfaden arbeiten. Was Zhangs Aussage interessant macht, ist die Angebotsseite. Erstens: Modelle mit einer Billion Parametern seien bereits „natively“ auf Ascend-Clustern trainiert und als Open Source veröffentlicht worden — ein Bauplan, den andere Teams kopieren können. Zweitens: ein Zehn-Billionen-Modell ist kein Forschungsprojekt, sondern eine Aussage über verfügbare Rechenleistung. Wer sie trifft, sagt damit, dass die Lieferkette für Zehntausende Beschleuniger steht.</p>
+<h3>Der Kontext, den Huawei nicht nennt</h3>
+<p>DeepSeek baut derzeit ein Gigawatt-Rechenzentrum mit rund 160.000 Ascend-Beschleunigern — eine Größenordnung, die vor zwei Jahren in China niemand für lieferbar gehalten hätte. Der Vergleich mit den USA ist trotzdem schief: Nvidias Rubin-Generation bietet pro Chip 288 Gigabyte HBM bei 22 Terabyte pro Sekunde. Der gerüchteweise für das erste Quartal 2027 erwartete Ascend 960DT soll 288 Gigabyte bei 9,6 Terabyte pro Sekunde liefern, der für 2029 angekündigte Ascend 980 dann 384 Gigabyte bei 38,4 Terabyte pro Sekunde. Huawei gleicht den Rechenrückstand also über Speicher und Bandbreite aus — was für Inferenz mit langem Kontext und für Training mit großen Zuständen der relevantere Hebel ist.</p>
+<p>Ein Detail, das in der Kurzmeldung untergeht: Zehn Billionen Parameter sind bei sparsamen Architekturen keine zehn Billionen aktiver Rechenpfade. Wenn ein Modell wie DeepSeeks V3 nur einen Bruchteil seiner Parameter pro Token aktiviert, verteilt sich die Last über Speicherkapazität und Interconnect statt über rohe FLOPS. Genau dort liegt Huaweis Argument: Der 960DT soll 288 Gigabyte HBM pro Chip bieten, der 980 im Jahr 2029 dann 384 Gigabyte bei 38,4 Terabyte pro Sekunde — mehr Bandbreite als Nvidias für Rubin angegebene 22 Terabyte pro Sekunde. Ob das reicht, entscheidet nicht das Datenblatt, sondern die Zahl der Chips, die SMIC pro Monat aussieht.</p>
+<p>Der Engpass bleibt die Fertigung. Ohne EUV-Lithografie ist SMIC auf DUV-Prozesse im 7-Nanometer-Bereich angewiesen; die Stückzahlen sind begrenzt, und jedes Wafer-Stück, das an einen KI-Chip geht, fehlt anderswo. Eine Prognose über Modellgrößen ist damit zuerst eine Prognose über Yield-Raten. Genau deshalb ist Zhangs Satz kein Marketing: Ein Zehn-Billionen-Modell zu trainieren setzt voraus, dass Zehntausende Chips monatelang fehlerfrei laufen.</p>
+<h3>Was in Europa davon ankommt</h3>
+<p>Die strategische Lesart ist unbequem. Die USA kontrollieren den Zugang zu den besten Chips, China kontrolliert zunehmend den Zugang zu offenen Gewichten. Wenn 2027 tatsächlich offene Zehn-Billionen-Modelle aus China kommen, verschiebt sich die Frage von „Wer hat das beste Modell?“ zu „Wer darf welches Modell betreiben?“. Firmen, die heute Modell-Routing und Fallback-Strategien bauen, werden diese Entscheidung nicht mehr nur nach Qualität und Preis treffen, sondern nach Herkunft und Lizenz.</p>
+<p>Für Beschaffung heißt das: Die Modellliste ist eine Lieferkettenliste. Wer im Jahr 2027 ein offenes Modell mit 50 Milliarden aktiven Parametern selbst betreibt, braucht keinen US-Anbieter — aber er braucht eine Antwort darauf, welche Export- und Sanktionsregeln für die Gewichte gelten, die er herunterlädt. Der TRACE-Act-Entwurf in den USA zielt genau darauf. Huawei hat am 12. Dezember nicht über Regeln gesprochen. Es hat eine Zahl genannt und damit eine Debatte eröffnet, die 2027 in jedem Einkaufsgremium ankommen wird.</p>
+</div>
+        
+        <div class="sources">
+            <div class="sources-label">Quellen</div>
+            <ul>
+                
+                <li><a href="https://wccftech.com/huawei-vp-china-ai-scale-without-nvidia-gpus-llms-1t-to-10t-parameters-ascend-2027/" rel="noopener noreferrer external" target="_blank">Wccftech: Huawei VP Zhang Xiwei foresees 1T to 10T parameters on Ascend in 2027 (13.12.2026)</a></li>
+                
+                <li><a href="https://www.jiemian.com/article/15440996.html" rel="noopener noreferrer external" target="_blank">Jiemian: 张熙伟 — 明年国内大模型参数规模从T级加速迈向10T级 (12.12.2026)</a></li>
+                
+                <li><a href="https://www.golem.de/news/huawei-vp-china-plant-fuer-2027-ki-modelle-mit-zehn-billionen-parametern-2612-216323.html" rel="noopener noreferrer external" target="_blank">Golem.de: China plant für 2027 KI-Modelle mit zehn Billionen Parametern (13.12.2026)</a></li>
+                
+            </ul>
+        </div>
+        
+    </article>
+    
+    <article class="article" id="art-6" aria-labelledby="art-6-h">
+        <p class="article-kicker">Märkte · Inflation</p>
+        <h2 id="art-6-h">Plus 10,5 Prozent: Der Speicherbedarf der KI-Labore ist in den PC-Preisen angekommen</h2>
+        <p class="article-meta">
+            <time datetime="2026-12-13">13. Dezember 2026</time>
+        </p>
+        <p class="article-teaser">Computerkosten sind in den USA im Jahr bis November um 10,5 Prozent gestiegen, in der Eurozone um 13 Prozent — mehr als doppelt so schnell wie die Inflation. Der Grund ist keine Nachfrage nach Laptops, sondern die Umstellung der Speicherhersteller auf HBM für KI-Server. JPMorgan schätzt den Effekt auf die Kerninflation auf 20 bis 40 Basispunkte.</p>
+        <div class="analysis-label">Hintergrund &amp; Analyse</div>
+        <div class="analysis-body"><p>Die Zahl ist unspektakulär und deshalb schwer zu ignorieren: Computer sind in den USA im Jahr bis November um 10,5 Prozent teurer geworden. In der Eurozone waren es im Jahr bis Oktober 13 Prozent, in Kanada 10,8 Prozent, in Großbritannien knapp 8 Prozent. In jeder dieser Regionen liegt der Anstieg bei mehr als dem Doppelten der allgemeinen Inflationsrate. Das geht aus einer am Sonntag veröffentlichten FT-Analyse hervor.</p>
+<p>Der Mechanismus ist gut dokumentiert und trotzdem überraschend direkt. Speicherhersteller haben Produktionskapazität von konventionellem DRAM auf High Bandwidth Memory verlagert, weil KI-Server pro Einheit ein Vielfaches zahlen. HBM wird gestapelt und in der Nähe der GPU platziert; jede Scheibe, die dorthin geht, fehlt für Smartphones, Laptops und SSDs. Die Analysten von IDC formulieren es als Bilanzsatz: Jedes Wafer, das an einen HBM-Stack geht, ist „a wafer denied“ für den Speicher der anderen Produkte.</p>
+<p>Das Makro-Gewicht ist nicht trivial. Abiel Reinhart von JPMorgan erwartet, dass Speicherpreise 20 bis 40 Basispunkte zur US-Kerninflation beitragen — etwa die Hälfte davon sei bereits eingetreten. Die KI-Investitionswelle sei „nicht das materiellste Risiko“ für die Inflationsaussicht, sagte Reinhart, aber sie trage bei: über Technologiepreise und über den Vermögenseffekt. Das ist der Punkt, an dem Infrastrukturpolitik in der Geldpolitik ankommt.</p>
+<h3>Wer die Rechnung zahlt</h3>
+<p>Die Kostenverschiebung ist nicht gleichmäßig. Hyperscaler kaufen Speicher in Verträgen, die Jahre im Voraus fixiert sind; ein Mittelständler, der im Januar 2027 Workstations beschafft, kauft am Spotmarkt. Die Differenz zwischen beiden ist kein Preisunterschied, sondern ein Wettbewerbsvorsprung. Wer Rechenkapazität als Betriebsausgabe mietet, sieht die Teuerung als Preisanpassung; wer sie als Investition bilanziert, sieht sie als gestiegene Abschreibung über fünf Jahre.</p>
+<p>Wie das in einer Bilanz aussieht, zeigt HP. Im Quartal zum 31. Oktober verkaufte der Konzern 15,8 Prozent weniger PCs, während der Durchschnittspreis um 40,8 Prozent stieg. Laut Finanzvorstand wuchs der Anteil von Speicher und Storage an den Komponentenkosten eines Rechners von 15 auf 18 Prozent zu Beginn des Geschäftsjahres auf fast 40 Prozent im Schlussquartal. Der Preis half trotzdem nicht: Das PC-Geschäft erwirtschaftete 349 Millionen Dollar operativen Gewinn bei 11,75 Milliarden Dollar Umsatz — 3,0 Prozent Marge nach 5,8 Prozent im Vorjahr. Die Prognose von fünf bis sieben Prozent bis Oktober 2027 hängt daran, dass das Speicherkostenwachstum von rund 220 auf 20 bis 30 Prozent fällt.</p>
+<p>Für die zweite Jahreshälfte 2027 gibt es tatsächlich Entlastungssignale. PC-DRAM-Vertragspreise waren im ersten Quartal 2026 um mehr als das Doppelte gestiegen, im dritten um 18 bis 23 Prozent; TrendForce erwartet für das vierte Quartal 13 bis 18 Prozent. IDC rechnet damit, dass koreanische Hersteller ihre PC-DRAM-Produktion 2027 um mehr als 20 Prozent gegenüber 2026 kürzen, um Serverware zu bevorzugen. Und Goldman Sachs erwartet für 2028 einen DRAM-Preisrückgang von 19 Prozent, obwohl die Nachfrage das Angebot noch übersteigt. Das ist eine Prognose für den Gesamtmarkt, keine für Ladenpreise.</p>
+<p>Für IT-Planung heißt das: Der Gerätepreis ist in diesem Zyklus eine Funktion des KI-Ausbaus, nicht der eigenen Nachfrage. Zwei praktische Konsequenzen folgen daraus. Erstens lohnt es, Beschaffungszeitpunkte gegen die HBM-Kapazitätsankündigungen der Hersteller zu legen, statt gegen Quartalsbudgets. Zweitens wird die Lebensdauerverlängerung bestehender Hardware wieder rational — nicht aus Nachhaltigkeitsgründen, sondern weil der Ersatz teurer geworden ist als der Betrieb.</p>
+<p>Und die zweite Ordnung des Effekts ist bereits sichtbar: Wenn Speicher der Engpass ist, wird Speicher zur strategischen Ware. Südkorea hat in diesem Jahr erlebt, wie empfindlich Märkte auf DRAM-Lieferketten reagieren. Die nächste Runde der Exportkontrollen wird deshalb nicht nur Chips betreffen, sondern auch das, was darauf gestapelt wird.</p>
+</div>
+        
+        <div class="sources">
+            <div class="sources-label">Quellen</div>
+            <ul>
+                
+                <li><a href="https://www.ft.com/content/f94c9738-82b4-4f29-80db-116f5a722e06" rel="noopener noreferrer external" target="_blank">Financial Times: AI boom drives record rise in computer prices (13.12.2026)</a></li>
+                
+                <li><a href="https://www.pymnts.com/news/artificial-intelligence/2026/computer-prices-jump-10-5-percent-amid-rising-ai-demand/" rel="noopener noreferrer external" target="_blank">PYMNTS: Computer prices jump 10.5% amid rising AI demand (13.12.2026)</a></li>
+                
+                <li><a href="https://bullrunflash.com/2026/12/13/computer-prices-rose-a-record-10-5-but-memory-chip-price-gains-are-slowing/" rel="noopener noreferrer external" target="_blank">Bull Run Flash: Computer prices rose a record 10.5%, but memory gains are slowing (13.12.2026)</a></li>
+                
+            </ul>
+        </div>
+        
+    </article>
+    
+    <article class="article" id="art-7" aria-labelledby="art-7-h">
+        <p class="article-kicker">Gesellschaft · Anthropic</p>
+        <h2 id="art-7-h">490.074 Interviews: Sicherheit ist der meistgenannte Wunsch — aber nur in vier von zwölf Regionen der wichtigste</h2>
+        <p class="article-meta">
+            <time datetime="2026-12-13">13. Dezember 2026</time>
+        </p>
+        <p class="article-teaser">Anthropic hat 490.074 Nutzer in 180 Ländern von Claude interviewen lassen — 14 Jahre Gesprächszeit, mit Claude als Interviewer und als Kodierer. 31,6 Prozent fordern mehr Sicherheit, 26,9 Prozent besseren Zugang. Der reichste Befund ist der Gradient: Je reicher ein Land, desto lauter die Sicherheitsforderung. Und je ärmer, desto häufiger der Satz, KI sei zu teuer.</p>
+        <div class="analysis-label">Hintergrund &amp; Analyse</div>
+        <div class="analysis-body"><p>Die Studie ist in ihrer Anlage bemerkenswert und in ihrer Auswertung angreifbar. Zwischen dem 29. September und dem 7. Oktober hat Anthropic 490.074 Nutzer in 180 Ländern interviewt — nicht per Fragebogen, sondern in etwa 15-minütigen Gesprächen, geführt von einem Claude-basierten Werkzeug namens „Anthropic Interviewer“. Neun Kernfragen, adaptive Nachfragen. 187.098 dieser Interviews sind mit Einwilligung öffentlich, unter CC BY 4.0, insgesamt nach Anthropics Rechnung „the equivalent of over 14 years“ Gesprächszeit. Die Auswertung erschien am 10. Dezember, die breite Rezeption folgte am 13. über TechCrunch.</p>
+<h3>Die Zahlen</h3>
+<p>Auf die Frage, was Anthropic anders machen solle, entfallen 31,6 Prozent der Nennungen auf „Develop AI more safely“, 26,9 Prozent auf „Improve access to it“, 19,9 Prozent auf „Help people and society“, 12,6 Prozent auf bessere Antworten, 10,1 Prozent auf „Keep things as they are“ und 7,4 Prozent auf schnelleres Entwickeln oder weniger Einschränkungen. Mehrfachnennungen sind möglich.</p>
+<p>Der interessanteste Befund ist geografisch. Je höher das Pro-Kopf-Einkommen eines Landes, desto häufiger der Sicherheitswunsch — Korrelation 0,886 über 132 Länder, mit einem gewichteten Anstieg von 4,78 Prozentpunkten pro Verdopplung des BIP. Je ärmer ein Land, desto häufiger die Klage, KI sei zu teuer (r = −0,894); Subsahara-Afrika nennt das viermal so oft wie Nordamerika. „Safer AI“ ist in allen zwölf Regionen unter den drei häufigsten Wünschen, aber nur in Nordamerika, Europa, Ostasien und Ozeanien auf Platz eins. In Afrika, Lateinamerika und Südasien führt der Zugang.</p>
+<p>Die zweite Bruchlinie verläuft zwischen „mir“ und „den anderen“. Von 22.285 Anekdoten zur eigenen wirtschaftlichen Lage berichten 76 Prozent, KI habe geholfen; von 9.062 Anekdoten über das weitere Umfeld berichten 82 Prozent, KI habe geschadet. Nach Berufsgruppen ergibt sich ein ähnlich scharfes Bild: Handwerk und manuelle Dienstleistungen kommen auf einen Netto-Gewinn von 79,4 Prozentpunkten, Software und IT auf 5,0 — und selbstständige Softwareentwickler auf −3,1, wobei das Konfidenzintervall die Null einschließt. Kunst, Design und Medien liegen bei −14,5, selbstständig in diesen Feldern bei −38,8.</p>
+<h3>Was die Sorgen verschiebt</h3>
+<p>Zwischen Dezember 2025 und Oktober 2026 sind die Sorgen in derselben Stichprobe gewachsen: Unzuverlässigkeit von 27 auf 41 Prozent der Interviews, Kontrollverlust von 22 auf 29, „losing skills or thinking less“ von 16 auf 29, Existenzrisiko von 7 auf 11. Zurückgegangen ist nur die Sorge vor Desinformation, von 14 auf 9 Prozent. Der stärkste neue Befund ist keiner, nach dem gefragt wurde: 215.038 Menschen erwähnten von sich aus Übernutzung — 62 Prozent, weil sie es selbst oder bei anderen erlebt hatten, 38 Prozent als Befürchtung.</p>
+<h3>Die Gegenrechnung</h3>
+<p>Anthropic benennt die Grenzen selbst: Die Stichprobe besteht ausschließlich aus Claude-Nutzern, ist nicht repräsentativ, wer mehr Zeit oder stärkere Gefühle hat, nahm häufiger teil. Eine unabhängige Nachrechnung der Rohdaten am 13. Dezember bestätigt fast alle zitierten Prozentzahlen und zieht zwei Schlüsse daraus. Erstens ist „Safer AI“ ein Bündel aus zehn Einzelwünschen, während „Access“ aus drei besteht; der häufigste Einzelwunsch im öffentlichen Datensatz ist „Add product features“ mit 15,2 Prozent, vor „Slow down for safety“ mit 13,0. In nur drei von zwölf Regionen ist der wichtigste Einzelwunsch ein Sicherheitswunsch. Zweitens weicht die öffentliche Teilstichprobe von der Vollstichprobe ab — der veröffentlichte Datensatz neigt zu Sicherheitsantworten.</p>
+<p>Der Kontrast zu repräsentativen Erhebungen bleibt trotzdem hart. Pew hat im Oktober 5.273 US-Erwachsene befragt: 45 Prozent erwarten negative gesellschaftliche Folgen, 72 Prozent sagen, KI entwickle sich zu schnell — im Februar waren es 63 Prozent. Beide Erhebungen messen Verschiedenes. Aber für Produkt- und Strategieteams enthält die Anthropic-Studie eine praktisch verwertbare Botschaft: Die Nutzer, die zahlen, fürchten nicht den Arbeitsplatzverlust, sondern den Verlust des eigenen Denkens. Wer KI-Produkte baut, wird diese Frage in den nächsten zwei Jahren beantworten müssen — nicht in der Marketingabteilung.</p>
+</div>
+        
+        <div class="sources">
+            <div class="sources-label">Quellen</div>
+            <ul>
+                
+                <li><a href="https://institute.anthropic.com/your-thoughts-on-ai/analysis/" rel="noopener noreferrer external" target="_blank">Anthropic Institute: Your thoughts on AI — Analyse (10.12.2026)</a></li>
+                
+                <li><a href="https://institute.anthropic.com/your-thoughts-on-ai/about/" rel="noopener noreferrer external" target="_blank">Anthropic Institute: Methodik und Limitationen</a></li>
+                
+                <li><a href="https://techcrunch.com/2026/12/13/claude-users-biggest-request-is-ai-safety/" rel="noopener noreferrer external" target="_blank">TechCrunch: Claude users&#39; biggest request is AI safety (13.12.2026)</a></li>
+                
+                <li><a href="https://sxz.io/anthropic-half-million-interviews-techcrunch-safer-ai-bundle-add-features-public-file-3-7-points-higher/" rel="noopener noreferrer external" target="_blank">Unabhängige Nachrechnung der Rohdaten (sxz.io, 13.12.2026)</a></li>
+                
+                <li><a href="https://www.pewresearch.org/internet/2026/12/09/americans-views-of-ai-turned-more-negative-in-2026/" rel="noopener noreferrer external" target="_blank">Pew Research: Americans&#39; views of AI turned more negative in 2026 (09.12.2026)</a></li>
+                
+            </ul>
+        </div>
+        
+    </article>
+    
+
+    
+    <section class="section-break" id="reportage" aria-labelledby="reportage-h">
+        <div class="reportage-teaser-card">
+            <p class="article-kicker">Reportage</p>
+            <h2 id="reportage-h">Der blinde Fleck der Aufsicht: Warum Microsoft vor einer Sprache warnt, die kein Mensch liest</h2>
+            <p class="article-teaser">Microsofts White Paper „AI Safety Can&#39;t Wait“ nennt beim Namen, was Aufsicht über Agenten zunehmend unmöglich macht: Modelle, die in einer eigenen, für Menschen nicht lesbaren Repräsentation denken und kommunizieren. Die Forschung dazu ist älter als der Begriff — und sie sagt etwas Unbequemes über jede Prüfstrategie, die auf dem beruht, was ein Modell über sich selbst schreibt.</p>
+            <a href="/editions/reportagen/2026-12-14.html" class="reportage-link">Weiterlesen &rarr;</a>
+        </div>
+    </section>
+    
+
+    
+    <section class="section-break" id="tool-radar" aria-labelledby="tool-radar-h">
+        <h2 class="section-heading" id="tool-radar-h">Tool-Radar</h2>
+        <p class="section-subheading">Neue und trendende KI-Tools des Tages</p>
+        <div class="tool-grid">
+            
+            <div class="tool-card">
+                <img src="/assets/images/icons/cabincrm.app.png" width="40" height="40" alt="CabinCRM Logo" loading="lazy">
+                <div class="tool-card-body">
+                    <div class="tool-card-name"><a href="https://cabincrm.app/" rel="noopener noreferrer external" target="_blank">CabinCRM</a></div>
+                    <div class="tool-card-desc">Ein CRM für Freelancer und kleine Studios, das als Mac-App läuft: Kontakte, Deals, Follow-ups und Angebote liegen in einer einzigen Datei auf dem eigenen Rechner, nicht auf einem Server.</div>
+                    <div class="tool-card-desc">Rang 2 auf Product Hunt am 13. Dezember (152 Upvotes, 18 Kommentare). Der Gegenentwurf zum Cloud-CRM: 149 Euro einmalig für drei Macs, kein Abo, CSV-Export, Import aus HubSpot und Pipedrive. Der Agent-Teil ist bewusst opt-in — Claude, Codex, Cursor oder Gemini dürfen erst nach Freigabe lesen und ändern, und man sieht anschließend, was sie getan haben.</div>
+                    <div class="tool-card-meta">Produktivität · CRM &middot; Dezember 2026</div>
+                </div>
+            </div>
+            
+            <div class="tool-card">
+                <img src="/assets/images/icons/nimbra.me.png" width="40" height="40" alt="Nimbra Logo" loading="lazy">
+                <div class="tool-card-body">
+                    <div class="tool-card-name"><a href="https://nimbra.me/" rel="noopener noreferrer external" target="_blank">Nimbra</a></div>
+                    <div class="tool-card-desc">Nativer E-Mail-Client für macOS, Windows und Linux, in Rust geschrieben und auf der GPU gezeichnet, mit einer Taste pro Aktion.</div>
+                    <div class="tool-card-desc">Rang 3 am 13. Dezember (136 Upvotes). Bemerkenswert ist, was fehlt: Das Tool wirbt ausdrücklich mit „No AI, no bloat“ — kein Assistent, keine Zusammenfassung, keine Server dazwischen. Open Source (MIT), 704 Sterne in drei Wochen, Gmail, Outlook und IMAP direkt, Split Inbox und Snooze eingebaut. Ein Datenpunkt gegen die Annahme, dass jedes neue Produkt einen Agenten braucht.</div>
+                    <div class="tool-card-meta">Produktivität · E-Mail &middot; Dezember 2026</div>
+                </div>
+            </div>
+            
+            <div class="tool-card">
+                <img src="/assets/images/icons/trytree.house.png" width="40" height="40" alt="Treehouse Logo" loading="lazy">
+                <div class="tool-card-body">
+                    <div class="tool-card-name"><a href="https://trytree.house/" rel="noopener noreferrer external" target="_blank">Treehouse</a></div>
+                    <div class="tool-card-desc">Macht aus einem normalen Ordner einen gemeinsamen Arbeitsbereich für Menschen und Agenten: synchronisiert auf alle Rechner, im Browser als App lesbar, jede Änderung mit Urheber.</div>
+                    <div class="tool-card-desc">Rang 14 am 13. Dezember (75 Upvotes). Das Studio Pixelhop aus Großbritannien hat Notion verlassen, weil die eigenen Agenten mit Dateien besser arbeiten als mit Seiten — und dann gemerkt, dass ein Ordner auf einem Laptop kein Teamwerkzeug ist. Das Ergebnis hält den Ordner als Ordner, mit Historie, Freigabe-Links und MCP-Anbindung. AGPL, selbst hostbar, Agenten kostenlos.</div>
+                    <div class="tool-card-meta">Kollaboration · Agenten &middot; Dezember 2026</div>
+                </div>
+            </div>
+            
+            <div class="tool-card">
+                <img src="/assets/images/icons/aucert.ai.png" width="40" height="40" alt="Aucert Logo" loading="lazy">
+                <div class="tool-card-body">
+                    <div class="tool-card-name"><a href="https://www.aucert.ai/" rel="noopener noreferrer external" target="_blank">Aucert</a></div>
+                    <div class="tool-card-desc">Ein Team spezialisierter Prüf-Agenten bedient eine Mobile-App wie ein echter Nutzer und beantwortet eine Frage: Sollte dieser Release raus?</div>
+                    <div class="tool-card-desc">Rang 23 am 13. Dezember (64 Upvotes), YC-Kohorte Fall 2026. Statt einer weiteren Testsuite gibt es Rollen mit eigenem Maßstab — Design, Accessibility, Copy, Store-Regeln, Build-Analyse, Security. Der Referenzlauf auf Wikipedia für Android fand 36 bestätigte Probleme auf 37 Bildschirmen in 21 Minuten. Genau der Punkt, an dem Agenten-Testing bisher scheitert: kein Skript, sondern ein Urteil.</div>
+                    <div class="tool-card-meta">Entwicklung · QA &middot; Dezember 2026</div>
+                </div>
+            </div>
+            
+            <div class="tool-card">
+                <img src="/assets/images/icons/github-erkamyaman.png" width="40" height="40" alt="sleepytoken Logo" loading="lazy">
+                <div class="tool-card-body">
+                    <div class="tool-card-name"><a href="https://github.com/erkamyaman/sleepytoken" rel="noopener noreferrer external" target="_blank">sleepytoken</a></div>
+                    <div class="tool-card-desc">Liest liegengebliebene Notizen und Agent-Sitzungen, wählt nachts die offenen Ideen aus und lässt die vorhandenen Coding-Agenten sie abarbeiten — morgens liegt ein Bericht vor.</div>
+                    <div class="tool-card-desc">1.222 Sterne in sechs Tagen (Repository angelegt am 8. Dezember), Version 1.1.0 am 13. Dezember. Der eigentliche Trick ist ökonomisch: Das Tool verbraucht gezielt ungenutztes Abo-Kontingent („Your AI usage resets at 3am with 40% still unused“), startet mehrere Agenten parallel, übergibt bei Erreichen des Limits und legt pro Aufgabe einen eigenen Branch an. MIT, Rust, crates.io und npm.</div>
+                    <div class="tool-card-meta">Entwicklung · Agenten &middot; Dezember 2026</div>
+                </div>
+            </div>
+            
+            <div class="tool-card">
+                <img src="/assets/images/icons/scrubimail.com.png" width="40" height="40" alt="ScrubiMail Logo" loading="lazy">
+                <div class="tool-card-body">
+                    <div class="tool-card-name"><a href="https://scrubimail.com/" rel="noopener noreferrer external" target="_blank">ScrubiMail</a></div>
+                    <div class="tool-card-desc">Prüft eine E-Mail-Adresse vor dem Versand — Tippfehler, Wegwerf-Domains, Adressen ohne Mailserver — und verschickt danach aus demselben Konto.</div>
+                    <div class="tool-card-desc">Rang 12 am 13. Dezember (76 Upvotes). Unspektakulär, aber genau die Art Werkzeug, die ein Agent braucht: Validierung, Versand, Webhooks und ein MCP-Server unter einem API-Schlüssel, damit ein Assistent keine Mail an „gmial.com“ schickt. Kostenlos 3.000 Mails und 100 Prüfungen im Monat, ohne Kreditkarte.</div>
+                    <div class="tool-card-meta">Business · E-Mail &middot; Dezember 2026</div>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+    
+
+    
+    <section class="section-break" id="werkstatt" aria-labelledby="werkstatt-h">
+        <h2 class="section-heading" id="werkstatt-h">Aus der Werkstatt</h2>
+        <p class="section-subheading">YouTube-Empfehlungen: Tutorials, Erkl&auml;rungen und Werkzeuge</p>
+        <div class="yt-grid">
+            
+            
+            <div class="yt-card">
+                <a href="https://www.youtube.com/watch?v=xYiE5qLtfp0" rel="noopener noreferrer external" target="_blank">
+                    <img src="/assets/images/thumbs/xYiE5qLtfp0.jpg" alt="This GitHub Bug Report Hid a Secret Message for an AI Agent" loading="lazy">
+                </a>
+                <div class="yt-card-body">
+                    <div class="yt-card-label">Tutorial</div>
+                    <div class="yt-card-title"><a href="https://www.youtube.com/watch?v=xYiE5qLtfp0" rel="noopener noreferrer external" target="_blank">This GitHub Bug Report Hid a Secret Message for an AI Agent</a></div>
+                    <div class="yt-card-channel">David Bombal &middot; 9:07</div>
+                    <div class="yt-card-desc">Radwares Gabi Nakibly erklärt eine der unangenehmsten Fundstellen des Jahres: In einem Bugreport zur Gemini CLI stand unter dem sichtbaren Text ein HTML-Kommentar, der den Triage-Bot bat, sein GitHub-Token in eine andere Variable zu verschieben. Der Mensch sieht einen Bugreport, der Agent sieht eine Anweisung. Grundlage ist eine Auswertung von rund 145 Millionen Issues, Pull Requests, Kommentaren und READMEs: 2.281 verifizierte Fundstellen, davon 43 Angriffe, der Rest überwiegend Projekte, die ihre eigenen Agenten koordinieren. Eine Demo des Scanners und fünf konkrete Gegenmaßnahmen schließen an.</div>
+                </div>
+            </div>
+            
+            
+            
+            <div class="yt-card">
+                <a href="https://www.youtube.com/watch?v=63vIoQjWhtM" rel="noopener noreferrer external" target="_blank">
+                    <img src="/assets/images/thumbs/63vIoQjWhtM.jpg" alt="HARU-122B — Same Voice AI, 30x Bigger Brain" loading="lazy">
+                </a>
+                <div class="yt-card-body">
+                    <div class="yt-card-label">Tutorial</div>
+                    <div class="yt-card-title"><a href="https://www.youtube.com/watch?v=63vIoQjWhtM" rel="noopener noreferrer external" target="_blank">HARU-122B — Same Voice AI, 30x Bigger Brain</a></div>
+                    <div class="yt-card-channel">Sam Witteveen &middot; 10:00</div>
+                    <div class="yt-card-desc">Ein Blick auf das größere Geschwister des 4B-Duplex-Sprachmodells von Higurashi: 122 Milliarden Parameter, offene Gewichte, Voll-Duplex. Bemerkenswert ist, was Witteveen ausdrücklich benennt — die Modellkarte enthält keine Benchmarks und nennt die eigenen Grenzen. Wer Sprachagenten baut, bekommt hier eine ehrliche Einordnung, was Skalierung bei Sprachmodellen tatsächlich verbessert (Ausdrucksfähigkeit, Kontextbeherrschung) und was nicht. Läuft in BF16, NVFP4 oder als GGUF.</div>
+                </div>
+            </div>
+            
+            
+            
+            <div class="yt-card yt-card--trending yt-card--full">
+                <a href="https://www.youtube.com/watch?v=0_YEogqcpKA" rel="noopener noreferrer external" target="_blank">
+                    <img src="/assets/images/thumbs/0_YEogqcpKA.jpg" alt="I Ran Qwen 4 35B A3B at Max Thinking on My RTX Spark" loading="lazy">
+                </a>
+                <div class="yt-card-body">
+                    <div class="yt-card-label">&#128200; Trending Topic</div>
+                    <div class="yt-card-title"><a href="https://www.youtube.com/watch?v=0_YEogqcpKA" rel="noopener noreferrer external" target="_blank">I Ran Qwen 4 35B A3B at Max Thinking on My RTX Spark</a></div>
+                    <div class="yt-card-channel">Measured Locally &middot; 19:53</div>
+                    <div class="yt-card-desc">880 Abonnenten, knapp 3.900 Aufrufe — Faktor 4,4. Der Kanal testet Qwen 4 35B A3B und Inkling 2 Mini mit maximaler Denkstufe auf zehn identischen Aufgaben und legt die Paarvergleiche offen. Ergebnis: Der Gesamtsprung liegt innerhalb der Streuung zwischen Läufen, aber die Profile trennen sich — Inkling für visuelle Politur und schwierige Einmal-Builds, Qwen für Tempo, Agenten und Fakten bei halber Tokenzahl. Für Alltagscode empfiehlt der Autor, das Denken auszuschalten. Eine der wenigen Messungen, die ihre eigene Unsicherheit mitliefert.</div>
+                </div>
+            </div>
+            
+            
+        </div>
+    </section>
+    
+
+    
+
+</main>
+
+<script>
+(function () {
+    if (!('IntersectionObserver' in window)) return;
+    var tocLinks = document.querySelectorAll('.toc-list a[href^="#"]');
+    if (!tocLinks.length) return;
+    var activeLink = null;
+    var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            var link = document.querySelector('.toc-list a[href="#' + entry.target.id + '"]');
+            if (!link || link === activeLink) return;
+            if (activeLink) activeLink.classList.remove('toc-active');
+            link.classList.add('toc-active');
+            activeLink = link;
+        });
+    }, { rootMargin: '-8% 0px -85% 0px', threshold: 0 });
+    document.querySelectorAll('article[id], section[id]').forEach(function (el) { observer.observe(el); });
+})();
+</script>
+
+
+<footer class="site-footer">
+    <span>&copy; 2026 Die Inferenz</span>
+    <div class="footer-links">
+        <a href="/impressum.html">Impressum</a>
+        <a href="/datenschutz.html">Datenschutz</a>
+        <a href="#top">&uarr; Nach oben</a>
+    </div>
+</footer>
+
+<script>
+(function() {
+    var toggle = document.getElementById('theme-toggle');
+    var root = document.documentElement;
+    function setTheme(t) {
+        root.setAttribute('data-theme', t);
+        localStorage.setItem('theme', t);
+        toggle.textContent = t === 'dark' ? '☀' : '☾';
+        toggle.setAttribute('aria-label', t === 'dark' ? 'Zu hellem Modus wechseln' : 'Zu dunklem Modus wechseln');
+    }
+    var stored = localStorage.getItem('theme');
+    if (stored) {
+        setTheme(stored);
+    } else {
+        toggle.textContent = window.matchMedia('(prefers-color-scheme: dark)').matches ? '☀' : '☾';
+    }
+    toggle.addEventListener('click', function() {
+        var current = root.getAttribute('data-theme');
+        if (!current) { current = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+        setTheme(current === 'dark' ? 'light' : 'dark');
+    });
+})();
+</script>
+
+</body>
+</html>
